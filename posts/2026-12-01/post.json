@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "category": "code-tips",
+  "scope": "broad",
+  "theme": "terminal",
+  "topic": "fetch() doesn't reject on 404 or 500: check response.ok",
+  "text": "fetch() resolves successfully on a 500. Your catch block never runs.\n\nPer MDN, the promise only rejects on things like network errors. If the server answers 404 or 500, you still get a Response, and you have to check the status yourself.\n\nThe classic result: res.json() on an HTML error page throws a confusing parse error, or worse, you treat an error body as real data.\n\nconst res = await fetch(url);\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst data = await res.json();\n\nres.ok is true only for statuses 200-299, so a 3xx that wasn't followed is also false.\n\nMy rule: wrap fetch once in a small helper that throws on !res.ok, so no call site can forget it.\n\nDo you use a shared fetch wrapper, or a library like axios or ky that throws for you?",
+  "hashtags": ["#JavaScript", "#WebDevelopment", "#NodeJS", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Code comparison: fetch without a response.ok check versus with it, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", "https://developer.mozilla.org/en-US/docs/Web/API/Response/ok"]
+}
