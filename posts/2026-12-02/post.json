@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02", "category": "architecture", "scope": "broad", "theme": "classic",
+  "topic": "Retry amplification: retries at every layer multiply load on a failing dependency",
+  "text": "Five layers of services, three retries each: a failing database can see 243x its normal load.\n\nThat's the example in the AWS Builders' Library. Every layer thinks it's being resilient. Together they turn a slow database into a dead one, and keep the load high long after the original problem is gone.\n\nWhat the article recommends:\n• Retry at one point in the stack, not at every layer\n• Back off, and add jitter so clients don't all retry at the same moment\n• Limit retries locally, e.g. with a token bucket\n\nMy rule of thumb: the layer closest to the user retries, everything below it fails fast. And a retry is only a good idea if the dependency is actually healthy.\n\nDo you know how many retry layers sit between your frontend and your database?",
+  "hashtags": ["#SystemDesign", "#SoftwareArchitecture", "#Backend", "#DevOps"],
+  "image": {"file": "image.html", "visual_type": "stat-chart", "animated": false,
+            "alt": "Big number 243x: database load when five service layers each retry three times, with two fixes, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"]
+}
