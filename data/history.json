@@ -718,15 +718,5 @@
     "posted_at": "2026-11-25T19:35:50+00:00",
     "urn": "urn:li:share:7531440532536082432",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7531440532536082432/"
-  },
-  {
-    "date": "2026-11-30",
-    "slot": "2026-11-30",
-    "category": "ai-chatbots",
-    "topic": "Prompt injection: a chatbot's system prompt isn't a security boundary, enforce permissions in code",
-    "theme": "midnight",
-    "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2026-11-30T13:44:14+00:00"
   }
 ]
