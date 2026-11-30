@@ -718,5 +718,15 @@
     "posted_at": "2026-11-25T19:35:50+00:00",
     "urn": "urn:li:share:7531440532536082432",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7531440532536082432/"
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "2026-12-01",
+    "category": "code-tips",
+    "topic": "fetch() doesn't reject on 404 or 500: check response.ok",
+    "theme": "terminal",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-11-30T22:54:08+00:00"
   }
 ]
