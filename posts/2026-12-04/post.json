@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-04", "category": "security", "scope": "broad", "theme": "forest",
+  "topic": "Password hashing: Argon2id with OWASP minimum settings, bcrypt and PBKDF2 as fallbacks",
+  "text": "SHA-256 is a fast hash. For passwords, fast is exactly the problem: it makes guessing cheap for anyone holding a leaked database.\n\nOWASP's Password Storage Cheat Sheet says use Argon2id first. Minimum settings: 19 MiB of memory, 2 iterations, 1 degree of parallelism.\n\nFallbacks, in order:\n• PBKDF2-HMAC-SHA256 with 600,000 iterations, only if FIPS-140 is required\n• bcrypt, work factor 10+, legacy only. Enforce a 72-byte max length\n• A unique salt per password, which mainstream libraries generate for you\n\nMy rule of thumb: don't hand-roll anything. Use your framework's or a maintained library's Argon2id, store the full encoded hash string, and plan to raise the cost over time.\n\nIf you inherited a bcrypt or plain SHA hash table, how would you migrate users without forcing a password reset?",
+  "hashtags": ["#CyberSecurity", "#WebSecurity", "#NodeJS", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "checklist", "animated": false,
+            "alt": "Four-card checklist for password hashing: Argon2id, PBKDF2, bcrypt, unique salt, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"]
+}

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-forest">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Security</div></header>
+  <div><h1>Hash passwords with <em>Argon2id</em>, not SHA-256</h1></div>
+  <main><div class="bento">
+    <div class="hl"><span class="k">01 · First choice</span><h3>Argon2id</h3><p>Minimum: 19 MiB memory, 2 iterations, 1 thread.</p></div>
+    <div><span class="k">02 · FIPS only</span><h3>PBKDF2-SHA256</h3><p>600,000 iterations.</p></div>
+    <div><span class="k">03 · Legacy</span><h3>bcrypt, cost 10+</h3><p>Cap input at 72 bytes.</p></div>
+    <div><span class="k">04 · Salt</span><h3>Unique per password</h3><p>Let the library generate it.</p></div>
+  </div></main>
+  <footer><b>alihexan.com</b><span>Source: OWASP Password Storage Cheat Sheet</span></footer>
+</body></html>
