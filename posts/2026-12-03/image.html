@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-swiss">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">TypeScript</div></header>
+  <div><h1>Why <em>Object.keys</em> returns string[], not keyof</h1><p class="sub">Objects can have more keys at runtime than the type knows.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ Object.keys</div>
+<pre>for (const k of Object.keys(user)) {
+  user[k]; // error
+}</pre></div>
+    <div class="panel good"><div class="label good">✓ Known key list</div>
+<pre>for (const k of ["id", "name"] as const) {
+  user[k]; // string | number
+}</pre></div>
+  </main>
+  <p class="takeaway">A cast compiles, but you're vouching for the runtime shape.</p>
+  <footer><b>alihexan.com</b><span>Source: TypeScript GitHub issue 12253</span></footer>
+</body></html>

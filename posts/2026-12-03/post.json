@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03", "category": "typescript", "scope": "broad", "theme": "swiss",
+  "topic": "Object.keys returns string[] in TypeScript, not (keyof T)[]: objects can have more properties at runtime than the type knows",
+  "text": "Why does Object.keys(user) return string[] and not (keyof User)[]? It's not a bug.\n\nuser[key] then fails to compile:\n\nconst user: User = { id: 1, name: \"Ali\" };\nfor (const k of Object.keys(user)) {\n  user[k]; // error: string can't index User\n}\n\nAnders Hejlsberg explained it on the TypeScript issue tracker: an object can, and often does, have more properties at runtime than are statically known. A value typed as a base type may really be a subtype with extra keys.\n\nThe quick fix is a cast: Object.keys(user) as (keyof User)[]. It compiles, but you're now vouching for the runtime shape yourself.\n\nMy rule: I'd loop over a known key list (\"id\", \"name\" as const) when the shape is fixed, and only cast for objects I fully control.\n\nDo you cast Object.keys, or have you found a cleaner pattern?",
+  "hashtags": ["#TypeScript", "#JavaScript", "#WebDevelopment", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Before and after code panels: Object.keys gives string[] and fails to index User, versus looping over a known as const key list, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://github.com/microsoft/TypeScript/issues/12253", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys"]
+}
