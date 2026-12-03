@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-terminal">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">JavaScript</div></header>
+  <div><h1>Same date, <em>two</em> different parses</h1><p class="sub">MDN: the format decides UTC or local.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">Date only → UTC</div>
+<pre>new Date("2026-12-05")
+// 2026-12-05 00:00 UTC
+// UTC-5: Dec 4, 7 PM</pre></div>
+    <div class="panel good"><div class="label good">With time → local</div>
+<pre>new Date("2026-12-05T00:00:00")
+// 2026-12-05 00:00
+// in the user's timezone</pre></div>
+  </main>
+  <p class="takeaway">Calendar date? Keep the "YYYY-MM-DD" string. Moment in time? Store UTC with Z.</p>
+  <footer><b>alihexan.com</b><span>Source: MDN Date.parse()</span></footer>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-05", "category": "javascript", "scope": "broad", "theme": "terminal",
+  "topic": "Date parsing: new Date('2026-12-05') is UTC but adding a time without offset makes it local, so dates shift a day",
+  "text": "Your date picker shows Dec 4 for a user who chose Dec 5. No bug in your UI: it's how JavaScript parses the string.\n\nPer MDN, a date-only ISO string is treated as UTC. Add a time with no offset and it's treated as local time:\n\nnew Date(\"2026-12-05\")\n// midnight UTC\nnew Date(\"2026-12-05T00:00:00\")\n// midnight in the user's timezone\n\nFor a user at UTC-5, the first one is Dec 4 at 7 PM, so getDate() returns 4. The same code gives different answers on different machines.\n\nMy rule of thumb: for calendar dates (birthdays, due dates), keep the string \"YYYY-MM-DD\" and don't turn it into a Date until you must. For moments in time, store UTC with an explicit Z.\n\nWhere do you keep calendar dates in your APIs: strings or timestamps?",
+  "hashtags": ["#JavaScript", "#WebDevelopment", "#SoftwareEngineering", "#Frontend"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Code comparison: date-only string parses as UTC, date-time string without offset parses as local time, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse"]
+}
