@@ -718,5 +718,15 @@
     "posted_at": "2026-11-25T19:35:50+00:00",
     "urn": "urn:li:share:7531440532536082432",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7531440532536082432/"
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "2026-12-04",
+    "category": "security",
+    "topic": "Password hashing: Argon2id with OWASP minimum settings, bcrypt and PBKDF2 as fallbacks",
+    "theme": "forest",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-04T18:55:29+00:00"
   }
 ]
