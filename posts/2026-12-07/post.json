@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07", "category": "app-maintenance", "scope": "broad", "theme": "sky",
+  "topic": "Node.js LTS lifecycle: 12 months Active, 18 months Maintenance, then end of life",
+  "text": "Your Node.js version has an expiry date, and it's easy to forget until a scanner flags it.\n\nThe Node.js release schedule, up to Node 26:\n\n• Even-numbered releases ship in April and become LTS\n• Odd-numbered releases never get LTS\n• Active LTS: 12 months\n• Maintenance: 18 months, then end of life\n\nThe Node.js site says it plainly: production apps should only use Active LTS or Maintenance LTS. Node 20 and 25 now show as EOL on the releases page.\n\nHeads-up: from Node 27 the model changes. Every line gets LTS, with 30 months of Active LTS and no Maintenance phase.\n\nMy rule of thumb: put the EOL date of your runtime in the calendar the day you adopt it, and plan the upgrade a quarter before. Check your Dockerfile, CI and Lambda runtime too, not just package.json.\n\nHow do you track runtime end-of-life dates across your services?",
+  "hashtags": ["#NodeJS", "#DevOps", "#SoftwareEngineering", "#WebDevelopment"],
+  "image": {"file": "image.html", "visual_type": "roadmap", "animated": false,
+            "alt": "Timeline of a Node.js release: April release, 12 months Active LTS, 18 months Maintenance, end of life, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://nodejs.org/en/about/previous-releases", "https://github.com/nodejs/Release"]
+}
