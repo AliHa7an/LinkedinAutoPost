@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "category": "ai-agents",
+  "scope": "broad",
+  "theme": "paper",
+  "topic": "Workflow before agent: use predefined code paths for well-defined tasks, and add model-driven control only when needed (Anthropic)",
+  "text": "Before you build an agent, ask if a workflow would do.\n\nAnthropic's \"Building effective agents\" (Dec 2024) draws the line clearly: workflows orchestrate LLMs and tools through predefined code paths. Agents let the LLM direct its own process and tool usage.\n\nTheir advice: find the simplest solution possible and only add complexity when needed. That \"might mean not building agentic systems at all.\"\n\nThe ladder I'd climb:\n1. One LLM call with good context\n2. Prompt chaining or routing (fixed steps in your code)\n3. Parallel calls or orchestrator-workers\n4. A full agent loop, only when the steps can't be known upfront\n\nMy rule of thumb: if you can draw the flowchart before the task runs, it's a workflow. Workflows are easier to test, cheaper to run and simpler to debug.\n\nWhere did you stop on that ladder for your last AI feature?",
+  "hashtags": ["#AIAgents", "#LLM", "#AI", "#SoftwareEngineering"],
+  "image": {
+    "file": "image.html",
+    "visual_type": "roadmap",
+    "animated": false,
+    "duration_ms": 0,
+    "alt": "Four-step ladder from a single LLM call to workflows to a full agent, signed Ali Hassan, alihexan.com"
+  },
+  "sources": ["https://www.anthropic.com/engineering/building-effective-agents"]
+}
