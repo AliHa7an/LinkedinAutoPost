@@ -718,15 +718,5 @@
     "posted_at": "2026-11-25T19:35:50+00:00",
     "urn": "urn:li:share:7531440532536082432",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7531440532536082432/"
-  },
-  {
-    "date": "2026-12-05",
-    "slot": "2026-12-05",
-    "category": "javascript",
-    "topic": "Date parsing: new Date('2026-12-05') is UTC but adding a time without offset makes it local, so dates shift a day",
-    "theme": "terminal",
-    "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2026-12-05T18:25:07+00:00"
   }
 ]
