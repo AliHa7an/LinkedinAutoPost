@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-08", "category": "prompt-writing", "scope": "broad", "theme": "classic-dark",
+  "topic": "Few-shot prompts: 3-5 relevant, diverse, tagged examples beat a longer description of the format",
+  "text": "Your prompt describes the output format in three paragraphs, and the model still gets it wrong. Show it instead.\n\nAnthropic's prompting guide says examples are one of the most reliable ways to steer format and tone, and recommends 3–5 of them. Good examples are:\n\n• Relevant: they mirror your real use case\n• Diverse: they cover edge cases, so the model doesn't pick up unintended patterns\n• Structured: wrapped in <example> tags, so they aren't confused with instructions\n\nThe diversity part is the trap. If all three examples are positive reviews, expect \"positive\" back for everything.\n\nMy rule of thumb: when a prompt grows past a paragraph of format rules, I'd replace the rules with 3 examples, one of them an ugly edge case.\n\nWhat's the edge case that finally made you add examples to a prompt?",
+  "hashtags": ["#PromptEngineering", "#AI", "#LLM", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Before and after prompt: format rules in prose versus three tagged examples including an edge case, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]
+}
