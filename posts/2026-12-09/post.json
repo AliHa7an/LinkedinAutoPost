@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-09", "category": "code-tips", "scope": "broad", "theme": "terminal",
+  "topic": "fetch has no timeout of your own: pass AbortSignal.timeout so a slow API can't hang your request",
+  "text": "One slow API call can hang your whole request. fetch() won't give up unless you tell it to.\n\nThe fix is one line:\n\nfetch(url, { signal: AbortSignal.timeout(5000) })\n\nWhen time runs out, the promise rejects with a TimeoutError. A manual controller.abort() or the stop button gives an AbortError instead, so you can tell them apart by err.name.\n\nFor scale: undici's defaults for headersTimeout and bodyTimeout are 300,000 ms each. That's 5 minutes of a worker waiting on a dead dependency.\n\nMy rule of thumb: every outbound call gets an explicit timeout, and the number comes from the caller's own deadline, not a guess. One catch from MDN: AbortSignal.timeout() can't be cancelled early, so use AbortController with setTimeout if you need that.\n\nWhat timeout do you set on third-party API calls, and who decides the number?",
+  "hashtags": ["#JavaScript", "#NodeJS", "#WebDevelopment", "#Backend"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Code comparison: fetch without a timeout versus fetch with AbortSignal.timeout(5000), signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static", "https://github.com/nodejs/undici/blob/main/docs/docs/api/Client.md"]
+}

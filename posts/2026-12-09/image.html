@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-terminal">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">JavaScript</div></header>
+  <div><h1>fetch will <em>wait</em> as long as the server does</h1><p class="sub">undici defaults: 300,000 ms for headers and for body.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ No timeout</div>
+<pre>const res = await fetch(url);
+// hangs if the API stalls</pre></div>
+    <div class="panel good"><div class="label good">✓ With timeout</div>
+<pre>const res = await fetch(url, {
+  signal: AbortSignal.timeout(5000),
+});
+// err.name === "TimeoutError"</pre></div>
+  </main>
+  <p class="takeaway">Every outbound call gets a deadline. Set it from the caller's budget.</p>
+  <footer><b>alihexan.com</b><span>Source: MDN, undici docs</span></footer>
+</body></html>
