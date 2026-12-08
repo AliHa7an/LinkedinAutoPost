@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-10", "category": "team-management", "scope": "broad", "theme": "forest",
+  "topic": "Code review standard: approve once the change improves code health, even if not perfect (Google Engineering Practices)",
+  "text": "Google's code review guide says there's no perfect code, only better code. Slow review queues often miss that.\n\nThe standard it sets for reviewers:\n\n• Favor approving once the change definitely improves overall code health, even if it isn't perfect\n• Technical facts and data overrule personal preferences\n• Mark optional polish with \"Nit:\" so the author knows they can ignore it\n• Respond within one business day at most\n\nThe guide's reasoning on speed is worth reading: most complaints about a \"strict\" reviewer fade when responses arrive quickly, and slow reviews push teams to accept weaker changes just to get unblocked.\n\nMy rule of thumb: before requesting changes, ask \"does this make the codebase worse if merged?\" If not, approve and leave a Nit.\n\nDoes your team have a written review standard, or is it whatever the reviewer feels that day?",
+  "hashtags": ["#CodeReview", "#SoftwareEngineering", "#EngineeringManagement", "#TeamWork"],
+  "image": {"file": "image.html", "visual_type": "concept-card", "animated": false,
+            "alt": "Quote card: approve a change once it improves code health, even if it isn't perfect, from Google's code review guide, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://google.github.io/eng-practices/review/reviewer/standard.html", "https://google.github.io/eng-practices/review/reviewer/speed.html"]
+}
