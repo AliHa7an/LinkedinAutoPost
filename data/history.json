@@ -718,15 +718,5 @@
     "posted_at": "2026-11-25T19:35:50+00:00",
     "urn": "urn:li:share:7531440532536082432",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7531440532536082432/"
-  },
-  {
-    "date": "2026-12-08",
-    "slot": "2026-12-08",
-    "category": "prompt-writing",
-    "topic": "Few-shot prompts: 3-5 relevant, diverse, tagged examples beat a longer description of the format",
-    "theme": "classic-dark",
-    "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2026-12-08T15:31:36+00:00"
   }
 ]
