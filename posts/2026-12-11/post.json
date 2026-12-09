@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11", "category": "integrations-automation", "scope": "broad", "theme": "blueprint",
+  "topic": "GitHub Actions concurrency: two deploys at once, and when cancel-in-progress is the wrong default",
+  "text": "Two deploys running at once can leave production half old, half new.\n\nGitHub Actions has a fix: a concurrency group. Per the docs, at most one job or workflow in a group runs at a time.\n\nThe part people miss: by default, a newly queued run replaces the one already waiting. Only cancel-in-progress: true also kills the run that's executing.\n\nThat gives two different settings:\n• CI on a PR branch: cancel-in-progress: true. Only the latest commit matters.\n• Deploy to production: leave it off. Cancelling mid-deploy can stop it half-applied.\n\nMy rule of thumb: cancel builds, queue deploys.\n\nDo you cancel or queue your production deploys, and why?",
+  "hashtags": ["#GitHubActions", "#DevOps", "#CICD", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Two YAML snippets comparing GitHub Actions concurrency: cancel-in-progress true for CI, omitted for deploys, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://docs.github.com/en/actions/using-jobs/using-concurrency"]
+}

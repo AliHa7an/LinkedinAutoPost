@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-blueprint">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">GitHub Actions</div></header>
+  <div><h1>Cancel builds. <em>Queue</em> deploys.</h1><p class="sub">Same <code>concurrency</code> key, opposite setting.</p></div>
+  <main>
+    <div class="panel good"><div class="label good">✓ CI on a branch</div>
+<pre>concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true</pre></div>
+    <div class="panel bad"><div class="label bad">✗ Not for deploys</div>
+<pre>concurrency:
+  group: production-deploy
+  # no cancel: let it finish</pre></div>
+  </main>
+  <p class="takeaway">Cancelling mid-deploy can leave production half-applied.</p>
+  <footer><b>alihexan.com</b><span>Source: GitHub Actions docs</span></footer>
+</body></html>
