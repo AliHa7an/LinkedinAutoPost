@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-midnight">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Security</div></header>
+  <div><h1>Don't let the token pick its own <em>algorithm</em></h1><p class="sub">RFC 8725: callers must specify the supported set.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ Library defaults</div>
+<pre>jwt.verify(token, key);
+// allowed set comes from
+// the key type, not you</pre></div>
+    <div class="panel good"><div class="label good">✓ Pinned</div>
+<pre>jwt.verify(token, key, {
+  algorithms: ['RS256']
+});</pre></div>
+  </main>
+  <p class="takeaway">One issuer, one algorithm, written in code.</p>
+  <footer><b>alihexan.com</b><span>Source: RFC 8725, node-jsonwebtoken</span></footer>
+</body></html>

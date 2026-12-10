@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12", "category": "security", "scope": "broad", "theme": "midnight",
+  "topic": "JWT verification: pin the allowed algorithms instead of trusting the token's alg header",
+  "text": "A JWT tells you which algorithm to verify it with. If your code believes it, the attacker picks the rule.\n\nRFC 8725 (JWT Best Current Practices) warns that an attacker can change the algorithm to \"none\", and some libraries then skip the signature check. Its rule: libraries must let the caller specify a supported set of algorithms, and must not use any others.\n\nIn node-jsonwebtoken, that's one option:\n\njwt.verify(token, publicKey, {\n  algorithms: ['RS256']\n})\n\nWithout it, the library picks defaults from the key type. For a plain secret that's HS256, HS384 and HS512. Safer than nothing, but wider than you need.\n\nMy rule of thumb: one algorithm per issuer, written in code, never read from the token or from config a user can influence.\n\nDoes your auth middleware pin the algorithm, or does it rely on library defaults?",
+  "hashtags": ["#CyberSecurity", "#WebSecurity", "#NodeJS", "#JWT"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Before and after code: jwt.verify without and with an algorithms allowlist, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://www.rfc-editor.org/rfc/rfc8725.html", "https://github.com/auth0/node-jsonwebtoken"]
+}
