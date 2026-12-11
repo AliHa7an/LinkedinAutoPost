@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-classic-dark">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">JavaScript</div></header>
+  <div><h1>Your default value just <em>overwrote</em> a zero</h1><p class="sub"><code>||</code> replaces any falsy value. <code>??</code> only null and undefined.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ With ||</div>
+<pre>const count = 0;
+const qty = count || 42;
+console.log(qty); // 42</pre></div>
+    <div class="panel good"><div class="label good">✓ With ??</div>
+<pre>const count = 0;
+const qty = count ?? 42;
+console.log(qty); // 0</pre></div>
+  </main>
+  <p class="takeaway">Default on "missing", not on "falsy".</p>
+  <footer><b>alihexan.com</b><span>Source: MDN</span></footer>
+</body></html>

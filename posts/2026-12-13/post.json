@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13", "category": "javascript", "scope": "broad", "theme": "classic-dark",
+  "topic": "|| vs ?? for default values: || overwrites 0 and empty string",
+  "text": "A user sets their page size to 0, and your code quietly turns it into 42.\n\nconst qty = count || 42;\n// count = 0 → 42, not 0\n\n|| replaces any falsy value: 0, \"\", NaN, false, null, undefined. ?? replaces only null and undefined. That's the exact example on MDN: with count = 0, || gives 42, while ?? keeps the 0.\n\nOne catch: you can't mix ?? with || or && without parentheses. null || undefined ?? \"foo\" is a SyntaxError. Write (null || undefined) ?? \"foo\".\n\nMy rule of thumb: for defaults on config, query params and form values, reach for ?? first. Keep || for cases where an empty string should genuinely mean \"missing\".\n\nWhich bug has a stray || default caused in your codebase: a zero, an empty string or a false?",
+  "hashtags": ["#JavaScript", "#TypeScript", "#WebDevelopment", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Code comparison: count || 42 returns 42 for 0, count ?? 42 keeps 0, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR"]
+}
