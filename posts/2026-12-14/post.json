@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14", "category": "ai-chatbots", "scope": "broad", "theme": "sky",
+  "topic": "Streaming chatbot responses: a 200 OK doesn't mean the answer finished, so handle errors and interruptions mid-stream",
+  "text": "A streamed chatbot reply can fail after the HTTP status is already 200.\n\nOnce the first token is sent, the status line is gone. Anthropic's docs show an overloaded_error arriving as an event inside the stream. OpenAI's docs warn the iterator can end without an exception even though the response is unfinished.\n\nSo the checklist for a chat UI:\n- Treat streamed text as provisional until the final event (message_stop on Anthropic, response.completed on OpenAI)\n- Handle error events separately from a normal end\n- No final event? Mark the partial text as incomplete and offer a retry\n- Don't save the message to history until it's complete\n\nMy rule of thumb: the UI should never show a half-answer that looks like a finished one.\n\nHow does your chat UI show a reply that got cut off mid-stream?",
+  "hashtags": ["#AIChatbots", "#LLM", "#SoftwareEngineering", "#Backend"],
+  "image": {"file": "image.html", "visual_type": "animated-flow", "animated": true, "duration_ms": 4000,
+            "alt": "Animated flow of a streamed chat response: 200 OK, text deltas, then either a final event marks it complete or an error or missing final event marks it incomplete, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://platform.claude.com/docs/en/build-with-claude/streaming", "https://developers.openai.com/api/docs/guides/streaming-responses"]
+}
