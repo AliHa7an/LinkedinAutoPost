@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-blueprint">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Architecture</div></header>
+  <div><h1>One key expires, <em>everyone hits the DB</em></h1><p class="sub">Cache stampede, and the fix.</p></div>
+  <main>
+    <svg viewBox="0 0 936 560" width="936" height="560">
+      <rect class="node" x="40" y="40" width="360" height="90" rx="12"/><text class="nlabel" x="220" y="94" text-anchor="middle">1,000 requests</text>
+      <path class="edge" d="M220 130 V210"/><path class="edge" d="M208 198 l12 14 l12 -14"/>
+      <rect class="node hl" x="40" y="210" width="360" height="110" rx="12"/><text class="nlabel" x="220" y="262" text-anchor="middle">Cache: key expired</text><text class="nsub" x="220" y="298" text-anchor="middle">same miss, same moment</text>
+      <path class="edge" d="M220 320 V430"/><path class="edge" d="M208 418 l12 14 l12 -14"/>
+      <rect class="node" x="40" y="430" width="360" height="100" rx="12"/><text class="nlabel" x="220" y="487" text-anchor="middle">Database overload</text>
+      <text class="nsmall" x="500" y="60" style="fill:var(--accent)">THE FIX</text>
+      <rect class="node ok" x="500" y="90" width="396" height="100" rx="12"/><text class="nlabel" x="698" y="148" text-anchor="middle">Coalesce: 1 refresh</text>
+      <rect class="node ok" x="500" y="230" width="396" height="100" rx="12"/><text class="nlabel" x="698" y="288" text-anchor="middle">Serve stale till hard TTL</text>
+      <rect class="node ok" x="500" y="370" width="396" height="100" rx="12"/><text class="nlabel" x="698" y="428" text-anchor="middle">Jitter the TTLs</text>
+    </svg>
+  </main>
+  <footer><b>alihexan.com</b><span>Source: AWS Builders' Library</span></footer>
+</body></html>
