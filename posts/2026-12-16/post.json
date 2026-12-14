@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-16", "category": "typescript", "scope": "broad", "theme": "classic",
+  "topic": "catch variables: JavaScript can throw anything, so TypeScript's useUnknownInCatchVariables makes err unknown",
+  "text": "err.message in a catch block can crash your error handler.\n\nJavaScript lets you throw any value: throw \"timeout\" and throw 42 are both legal. MDN says you should always throw Error objects, but the code that catches doesn't get to choose what a library threw.\n\nWith useUnknownInCatchVariables on, TypeScript types the catch variable as unknown instead of any, so you have to check first:\n\ncatch (err) {\n  if (err instanceof Error) log(err.message);\n  else log(String(err));\n}\n\nWith any, err.message compiles fine and gives undefined at runtime when the thrown value is a string.\n\nMy rule of thumb: turn the flag on, and write one small toErrorMessage(err) helper instead of repeating the check in every catch.\n\nDo you narrow errors in each catch, or centralise it in one helper?",
+  "hashtags": ["#TypeScript", "#JavaScript", "#WebDevelopment", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Before and after code: catch variable typed any versus unknown with an instanceof Error check, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw"]
+}

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-classic">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">TypeScript</div></header>
+  <div><h1>A catch variable can be <em>anything</em></h1><p class="sub">JavaScript can throw a string or a number, not only an Error.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ err is any</div>
+<pre>catch (err) {
+  log(err.message);
+}
+// throw "timeout"
+// → undefined</pre></div>
+    <div class="panel good"><div class="label good">✓ err is unknown</div>
+<pre>catch (err) {
+  if (err instanceof Error)
+    log(err.message);
+  else log(String(err));
+}</pre></div>
+  </main>
+  <p class="takeaway">Turn on useUnknownInCatchVariables and check before you use it.</p>
+  <footer><b>alihexan.com</b><span>Source: TypeScript docs, MDN</span></footer>
+</body></html>
