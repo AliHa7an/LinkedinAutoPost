@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-terminal">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">JavaScript</div></header>
+  <div><h1>Never store money as <em>floats</em></h1><p class="sub">Binary can't represent 0.1 exactly.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ Floats</div>
+<pre>0.1 + 0.2
+// 0.30000000000000004
+
+0.1 + 0.2 === 0.3 // false</pre></div>
+    <div class="panel good"><div class="label good">✓ Integer cents</div>
+<pre>10 + 20
+// 30
+
+10 + 20 === 30 // true</pre></div>
+  </main>
+  <p class="takeaway">Integers for money. Format decimals only for display.</p>
+  <footer><b>alihexan.com</b><span>Source: MDN, Stripe docs</span></footer>
+</body></html>

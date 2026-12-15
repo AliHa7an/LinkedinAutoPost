@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-17", "category": "code-tips", "scope": "broad", "theme": "terminal",
+  "topic": "Money in floats: 0.1 + 0.2 isn't 0.3, so store amounts as integer minor units (MDN, Stripe docs)",
+  "text": "0.1 + 0.2 === 0.3 is false in JavaScript. It's 0.30000000000000004.\n\nMDN explains why: a binary system can't represent 0.1 exactly, just like decimal can't represent 1/3. That's not a JS bug, it's how double-precision floats work.\n\nNow put that in a cart total, a tax calculation or an invoice, and cents start drifting.\n\nThe fix is boring and reliable: keep money as integers in the smallest unit.\n\nconst a = 10 + 20;   // 30 cents\nconsole.log(a === 30); // true\n\nStripe's API works this way: amount 1000 is 10 USD, and 10 is 10 JPY because JPY is zero-decimal. So the currency decides the exponent, never hardcode * 100.\n\nMy rule of thumb: floats for measurements, integers for money, and format to decimals only at the display edge.\n\nHow does your team store prices: integer minor units, a decimal library, or a DB numeric type?",
+  "hashtags": ["#JavaScript", "#WebDevelopment", "#SoftwareEngineering", "#Payments"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Code comparison: floats give 0.30000000000000004 while integer cents give exactly 30, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON", "https://docs.stripe.com/currencies#zero-decimal"]
+}
