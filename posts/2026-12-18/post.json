@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-18", "category": "app-maintenance", "scope": "broad", "theme": "classic-dark",
+  "topic": "npm ci vs npm install in CI: reproducible installs from the lockfile",
+  "text": "Your CI can pass today and fail tomorrow with no code change. A common cause: npm install quietly picked a newer dependency version.\n\nnpm ci is built for this. Per the npm docs, it:\n\n• installs exactly what package-lock.json describes\n• exits with an error if the lockfile and package.json disagree\n• deletes any existing node_modules first\n• never writes to package.json or the lockfile\n\nSo drift becomes a loud failure in the pull request instead of a surprise in production.\n\nMy rule of thumb: npm install on your laptop when you're changing dependencies, npm ci in CI and in Docker builds. And commit the lockfile: npm's docs say it's intended to be committed.\n\nDoes your pipeline use npm ci, or is npm install still hiding in a Dockerfile somewhere?",
+  "hashtags": ["#NodeJS", "#DevOps", "#SoftwareEngineering", "#CICD"],
+  "image": {"file": "image.html", "visual_type": "comparison-table", "animated": false,
+            "alt": "Table comparing npm install and npm ci: lockfile handling, node_modules, mismatch behaviour and where to use each, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://docs.npmjs.com/cli/v10/commands/npm-ci", "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json"]
+}
