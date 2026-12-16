@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-19", "category": "prompt-writing", "scope": "broad", "theme": "salmon",
+  "topic": "Prompt rules work better with a reason: explain why, not just NEVER",
+  "text": "\"NEVER use ellipses\" is a weaker prompt than it looks.\n\nAnthropic's prompting docs compare it with a version that gives the reason:\n\n\"Your response will be read aloud by a text-to-speech engine, so never use ellipses since the text-to-speech engine will not know how to pronounce them.\"\n\nThe docs say the model can generalize from the explanation. A bare rule only covers the exact case you wrote. A reason also covers the cases you didn't think of.\n\nThe same docs suggest a second habit: say what to do, not what to avoid. Instead of \"Do not use markdown\", try \"Your response should be composed of smoothly flowing prose paragraphs.\"\n\nMy rule of thumb: every ALL-CAPS rule in a system prompt should get one sentence explaining who or what breaks if it's ignored.\n\nWhich rule in your prompts could use a \"because\"?",
+  "hashtags": ["#PromptEngineering", "#AI", "#LLM", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false, "duration_ms": 0,
+            "alt": "Before and after prompt: bare rule NEVER use ellipses versus the same rule with the text-to-speech reason, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]
+}
