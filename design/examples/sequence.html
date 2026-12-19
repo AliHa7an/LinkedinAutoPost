@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-slate">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Security</div></header>
+  <div><h1>PKCE: a stolen code is <em>useless</em></h1><p class="sub">OAuth authorization code flow with PKCE (RFC 7636)</p></div>
+  <main>
+    <div class="seq c3">
+      <b class="actor">Your app</b><b class="actor">Auth server</b><b class="actor">API</b>
+      <div class="msg m12"><span>/authorize + code_challenge</span><small>SHA-256 of a random verifier</small></div>
+      <div class="msg m12 back"><span>authorization code</span></div>
+      <div class="msg m12"><span>/token + code + code_verifier</span></div>
+      <div class="msg m12 back"><span>access token</span><small>only if hash(verifier) matches</small></div>
+      <div class="msg m13"><span>Authorization: Bearer token</span></div>
+    </div>
+  </main>
+  <div class="takeaway">The verifier never leaves your app until the code is redeemed.</div>
+  <footer><b>alihexan.com</b><span>Source: RFC 7636</span></footer>
+</body></html>

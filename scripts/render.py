@@ -151,6 +151,11 @@ def render(day: str) -> str:
         if problems:
             raise LayoutError("image layout problems:\n  - " + "\n  - ".join(sorted(problems)))
 
+    # Start the loop on the fully revealed frame (~85% of the loop): feeds and previews often show the
+    # first frame before playing, and a half-empty first frame looks broken.
+    start = min(len(frames) - 1, round(len(frames) * 0.85))
+    frames = frames[start:] + frames[:start]
+
     out = folder / "image.gif"
     colors = 256
     while True:
@@ -181,7 +186,7 @@ def write_previews(image_path: str, out_dir: str) -> list[str]:
     n = getattr(img, "n_frames", 1)
     # Start, middle, and the fully revealed state (~85% of the loop, before the reset), so a
     # reviewer always sees every element at full strength.
-    picks = sorted({0, n // 2, min(n - 1, round(n * 0.85))}) if n > 1 else [0]
+    picks = sorted({0, n // 3, (2 * n) // 3}) if n > 1 else [0]  # frame 0 = fully revealed
     paths = []
     for i in picks:
         img.seek(i)

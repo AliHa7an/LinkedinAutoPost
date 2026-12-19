@@ -128,7 +128,9 @@
       "comparison-table",
       "stat-chart",
       "roadmap",
-      "concept-card"
+      "concept-card",
+      "sequence-diagram",
+      "flow-steps"
     ],
     "paragraph_max_chars": 280,
     "max_paragraphs": 9,
@@ -142,7 +144,9 @@
       "blueprint",
       "midnight",
       "forest",
-      "terminal"
+      "terminal",
+      "slate",
+      "graphite"
     ],
     "niche_max_per_7_days": 1,
     "favourite_themes": [

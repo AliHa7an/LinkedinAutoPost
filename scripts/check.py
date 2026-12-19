@@ -20,7 +20,7 @@ except LayoutError as e:
 from PIL import Image
 img = Image.open(out)
 n = getattr(img, "n_frames", 1)
-img.seek(min(n - 1, round(n * 0.85)) if n > 1 else 0)  # animated: the fully revealed frame
+img.seek(0)  # animated GIFs start on the fully revealed frame
 frame = img.convert("RGB")
 frame = frame.resize((640, round(frame.height * 640 / frame.width)))
 Path("/tmp/work").mkdir(exist_ok=True)

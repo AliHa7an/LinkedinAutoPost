@@ -280,3 +280,82 @@ body.t-classic .tiles > div, body.t-sky .tiles > div, body.t-paper .tiles > div,
   box-shadow: var(--lift); }
 /* calmer blueprint grid */
 body.t-blueprint { --bg-pattern: linear-gradient(#ffffff0d 1.5px, transparent 1.5px), linear-gradient(90deg, #ffffff0d 1.5px, transparent 1.5px); }
+
+/* ---------- Two more premium themes ---------- */
+/* Slate: cool light grey, deep teal (calm, technical) */
+body.t-slate { --bg:#EEF2F4; --panel:#FFFFFF; --panel-ink:#0F1B24; --panel-muted:#55636F; --ink:#0F1B24; --muted:#55636F;
+  --line:#D5DEE3; --accent:#0F766E; --accent-soft:#DDF0ED; --good:#15803D; --good-soft:#E6F4EA; --bad:#B42318; --bad-soft:#FCEBEA;
+  --code-bg:#EDF1F3; --code-ink:#0F1B24; --syn-n:#B45309;
+  --lift: 0 1px 2px rgba(16, 24, 40, .05), 0 14px 30px -18px rgba(16, 24, 40, .22); }
+/* Graphite: charcoal, warm coral (bold, modern product feel) */
+body.t-graphite { --bg:#141414; --panel:#1C1C1C; --panel-ink:#EDEDED; --panel-muted:#A3A3A3; --ink:#EDEDED; --muted:#A3A3A3;
+  --line:#2F2F2F; --accent:#FF8A5B; --accent-soft:#33221A; --good:#5BD6A0; --good-soft:#132A20; --bad:#FF6B6B; --bad-soft:#2E1717;
+  --code-bg:#0E0E0E; --code-ink:#E6E6E6; --syn-n:#F5C46B; --syn-s:#8FD6B0; }
+body.t-slate .tag, body.t-graphite .tag { background: var(--accent-soft); border-color: transparent; border-radius: 6px; }
+body.t-slate .avatar { color: #FFFFFF; }
+body.t-slate .newsbar .new { color: #FFFFFF; }
+body.t-slate .panel, body.t-slate .bento > div, body.t-slate .tiles > div, body.t-slate .flow .step, body.t-slate .seq .actor { box-shadow: var(--lift); }
+
+/* ---------- .flow: boxed steps joined by connectors (how a request / token / event moves) ----------
+   <div class="flow live"> <div class="step"><span class="k">01 · Client</span><h3>Title</h3><p>detail</p></div> ... </div>
+   .live (animated posts) sends a dot down each connector in turn; .hl highlights the key step. */
+.flow { display: flex; flex-direction: column; }
+.flow .step { position: relative; background: var(--panel); color: var(--panel-ink); border: var(--border-w) solid var(--line);
+  border-radius: var(--radius); padding: 20px 26px; margin-bottom: 44px; display: flex; flex-direction: column; gap: 6px; }
+.flow .step:last-child { margin-bottom: 0; }
+.flow .step.hl { border-color: var(--accent); border-width: 2.5px; }
+.flow .step .k { font: 700 19px 'JetBrains Mono', monospace; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+.flow .step h3 { font-size: 32px; line-height: 1.2; font-weight: 800; }
+.flow .step p { font-size: 24px; color: var(--panel-muted); line-height: 1.35; }
+.flow .step::after { content: ""; position: absolute; left: 50%; bottom: -44px; width: 3px; height: 44px; margin-left: -1.5px; background: var(--line); }
+.flow .step:last-child::after { display: none; }
+.flow .step:not(:last-child)::before { content: ""; position: absolute; left: 50%; bottom: -44px; margin-left: -9px; z-index: 1;
+  border: 9px solid transparent; border-top: 11px solid var(--accent); border-bottom-width: 0; }
+.flow.live .step:not(:last-child)::before { border: 0; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: var(--accent); bottom: 0; animation: ah-drop 4s linear infinite; opacity: 0; }
+.flow.live .step:nth-child(2)::before { animation-delay: .8s; } .flow.live .step:nth-child(3)::before { animation-delay: 1.6s; }
+.flow.live .step:nth-child(4)::before { animation-delay: 2.4s; }
+@keyframes ah-drop { 0% { transform: translateY(0); opacity: 0; } 3% { opacity: 1; } 20% { transform: translateY(36px); opacity: 1; } 24%, 100% { transform: translateY(36px); opacity: 0; } }
+.flow.h { flex-direction: row; align-items: stretch; }
+.flow.h .step { flex: 1; margin: 0 44px 0 0; }
+.flow.h .step:last-child { margin-right: 0; }
+.flow.h .step::after { left: auto; right: -44px; bottom: auto; top: 50%; width: 44px; height: 3px; margin: -1.5px 0 0; }
+.flow.h .step:not(:last-child)::before { left: auto; right: -44px; bottom: auto; top: 50%; margin: -9px 0 0;
+  border: 9px solid transparent; border-left: 11px solid var(--accent); border-right-width: 0; }
+body.gif .flow .step { padding: 14px 18px; margin-bottom: 34px; }
+body.gif .flow .step::after { bottom: -34px; height: 34px; } body.gif .flow .step:not(:last-child)::before { bottom: -34px; }
+body.gif .flow.live .step:not(:last-child)::before { bottom: 0; }
+body.gif .flow .step h3 { font-size: 24px; } body.gif .flow .step p { font-size: 18px; } body.gif .flow .step .k { font-size: 15px; }
+@keyframes ah-drop-g { 0% { transform: translateY(0); opacity: 0; } 3% { opacity: 1; } 20% { transform: translateY(26px); opacity: 1; } 24%, 100% { transform: translateY(26px); opacity: 0; } }
+body.gif .flow.live .step:not(:last-child)::before { animation-name: ah-drop-g; }
+
+/* ---------- .seq: sequence diagram (who calls whom, in order: OAuth/OIDC, payments, agent tool calls) ----------
+   <div class="seq c3"> <b class="actor">Workflow</b><b class="actor">GitHub</b><b class="actor">Your app</b>
+     <div class="msg m12 r0"><span>request OIDC token</span></div>
+     <div class="msg m12 back r1"><span>signed JWT</span><small>expires in minutes</small></div> ... </div>
+   c3 / c4 = number of actors. mAB = arrow between actor A and B (A < B); .back points left. */
+.seq { isolation: isolate; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 18px; overflow: hidden; padding-bottom: 6px; }
+.seq.c4 { grid-template-columns: repeat(8, 1fr); } .seq.c2 { grid-template-columns: repeat(4, 1fr); }
+.seq .actor { grid-column: span 2; position: relative; margin: 0 8px 14px; text-align: center; background: var(--panel);
+  color: var(--panel-ink); border: var(--border-w) solid var(--line); border-radius: var(--radius); padding: 16px 10px;
+  font-size: 25px; font-weight: 800; }
+.seq .actor::after { content: ""; position: absolute; left: 50%; top: 100%; height: 2000px; border-left: 2.5px dashed var(--line); z-index: -1; }
+/* A message row spans the full width; the arrow runs between the two actors' lifelines and the label
+   starts at the arrow's left end and may extend past it, so labels never get squeezed. */
+.seq .msg { grid-column: 1 / -1; position: relative; padding: 0 0 18px calc(var(--x1) + 16px); z-index: 0; }
+.seq .msg::before { content: ""; position: absolute; left: var(--x1); right: calc(100% - var(--x2) + 10px); bottom: 6px; height: 3px; background: var(--accent); }
+.seq .msg::after { content: ""; position: absolute; left: calc(var(--x2) - 12px); bottom: 0; border: 7.5px solid transparent; border-left: 12px solid var(--accent); border-right-width: 0; }
+.seq .msg.back::before { left: calc(var(--x1) + 10px); right: calc(100% - var(--x2)); background: var(--muted); }
+.seq .msg.back::after { left: var(--x1); border: 7.5px solid transparent; border-right: 12px solid var(--muted); border-left-width: 0; }
+.seq .msg span { display: inline-block; font-size: 26px; font-weight: 700; line-height: 1.2; background: var(--bg); padding-right: 8px; }
+.seq .msg small { display: block; width: max-content; max-width: 100%; font: 500 20px 'JetBrains Mono', monospace; color: var(--muted); margin-top: 4px; background: var(--bg); padding-right: 8px; }
+.seq .note { grid-column: 1 / -1; margin-top: 8px; }
+/* actor centres: c2 25% 75% | c3 16.67% 50% 83.33% | c4 12.5% 37.5% 62.5% 87.5% */
+.seq.c3 .m12 { --x1: 16.67%; --x2: 50%; } .seq.c3 .m13 { --x1: 16.67%; --x2: 83.33%; } .seq.c3 .m23 { --x1: 50%; --x2: 83.33%; }
+.seq.c2 .m12 { --x1: 25%; --x2: 75%; }
+.seq.c4 .m12 { --x1: 12.5%; --x2: 37.5%; } .seq.c4 .m13 { --x1: 12.5%; --x2: 62.5%; } .seq.c4 .m14 { --x1: 12.5%; --x2: 87.5%; }
+.seq.c4 .m23 { --x1: 37.5%; --x2: 62.5%; } .seq.c4 .m24 { --x1: 37.5%; --x2: 87.5%; } .seq.c4 .m34 { --x1: 62.5%; --x2: 87.5%; }
+body.gif .seq .actor { font-size: 19px; padding: 11px 6px; } body.gif .seq .msg span { font-size: 19px; }
+body.gif .seq .msg small { font-size: 15px; }
+body.gif .seq .msg span { font-size: 20px; }
+body:not(.gif) .seq { row-gap: 30px; }

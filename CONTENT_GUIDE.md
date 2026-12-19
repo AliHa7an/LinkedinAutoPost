@@ -30,6 +30,18 @@ behaviour, a named study's number, or a public postmortem.
 from `config.json > rules.categories`, not the neighbouring days'. `"scope"`: `"broad"` (most devs
 meet it) or `"niche"` (one flag/option; max 1 per 7 days, open with the problem, not the flag name).
 
+## Depth: what makes it intelligent, not a summary
+
+Every post carries all four, each verified:
+1. **The mechanism:** one plain sentence on how it works under the hood (what is signed, cached,
+   compared, retried, streamed, and by whom). This is what readers save.
+2. **The non-obvious part:** the limit, default, cost or failure mode most people will miss.
+3. **The move:** code, a config line or numbered steps someone can use today.
+4. **The boundary:** when not to use it or what it trades away (Ali's judgment).
+Hook leads with the consequence, not the announcement ("A leaked app key no longer has to exist"
+beats "GitHub announced…"). The image must teach on its own: someone who only sees it should get
+the mechanism. If the topic is "how X works", draw it (`sequence.html` or `flow-steps.html`).
+
 ## Facts
 
 Every claim comes from a page opened in this run and listed in `sources`. Can't verify → drop it.
@@ -53,14 +65,17 @@ Copy the closest `design/examples/<file>.html` (keep its `<link href="../../desi
 Themes: `classic` ★ warm white/LinkedIn blue · `classic-dark` ★ near-black/soft blue · `sky` ★ light
 grey/sky blue (★ = favourites, ~half of posts) · `paper` editorial serif/orange · `salmon` FT pink/
 teal · `swiss` white/black rules/red · `blueprint` blue grid/amber · `midnight` navy/gold · `forest`
-green/cream/brass · `terminal` dark editor/green mono.
+green/cream/brass · `terminal` dark editor/green mono · `slate` cool grey/deep teal · `graphite`
+charcoal/coral.
 
 Layouts (`visual_type` ≠ last 2 posts; after 3 still posts the next is animated):
 `news.html` news-card (NEW + source + date, 2–3 key-fact `.tiles`, before/after) ·
 `code-comparison.html` code-comparison · `comparison-table.html` comparison-table ·
 `flow-diagram.html` flow-diagram · `animated-flow.html` animated-flow (moving dots) ·
 `animated-reveal.html` any, steps appear · `hero-stat.html` stat-chart (one huge number) ·
-`bento.html` checklist (4 cards) · `timeline.html` roadmap · `insight.html` concept-card.
+`bento.html` checklist (4 cards) · `timeline.html` roadmap · `insight.html` concept-card ·
+`sequence.html` sequence-diagram (who calls whom, in order: OAuth, payments, tool calls, webhooks) ·
+`flow-steps.html` flow-steps (boxed steps with connectors; `.flow live` animates a dot along them).
 
 Structure: `header.author` (AH, name, title, one tag) → `h1` 6–10 words, key phrase in `<em>` →
 optional `.sub` → `main` → optional `.takeaway` → `footer` (`alihexan.com` + source name). Kit
