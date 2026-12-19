@@ -1,0 +1,9 @@
+{"date": "2026-12-20", "category": "new-tools", "scope": "broad", "theme": "forest",
+ "topic": "Bun 1.5: built-in bun check, bun lint and bun fmt, plus AOT compile and Vitest-compatible bun test",
+ "text": "Bun 1.5 shipped on Dec 18, and it wants to replace three dev dependencies in your package.json.\n\nWhat the release post lists:\n- bun check: type checking, up to 3.7x faster than tsc 7.1 (their benchmark)\n- bun lint: reads your existing ESLint or oxlint config\n- bun fmt: reads your existing Prettier or oxfmt config\n- bun test runs Vitest-style test files\n\nMigrating the scripts is a two-line change:\n\"lint\": \"bun lint\"\n\"format\": \"bun fmt\"\n\nWorth it for a side project or a fresh repo. For a big monorepo I'd run both linters side by side for a week and diff the output before deleting ESLint. Also note Bun.serve() and bun build now default to production.\n\nWould you trust a runtime to also be your linter and type checker, or do you prefer separate tools?",
+ "hashtags": ["#Bun", "#JavaScript", "#TypeScript", "#WebDevelopment"],
+ "news": {"what": "Bun 1.5 released with bun check, bun lint, bun fmt, AOT compile, Vitest-compatible bun test", "date": "2026-12-18", "url": "https://bun.com/blog/bun-v1.5"},
+ "status_verified_today": true,
+ "image": {"file": "image.html", "visual_type": "news-card", "animated": false, "duration_ms": 0,
+           "alt": "News card: Bun 1.5 adds bun check, bun lint and bun fmt, with package.json script before and after. Ali Hassan, alihexan.com"},
+ "sources": ["https://bun.com/blog/bun-v1.5"]}
