@@ -12,12 +12,15 @@ from common import POSTS_DIR, load_config, load_history, today_pkt
 
 target = date.fromisoformat((sys.argv[1] if len(sys.argv) > 1 else today_pkt())[:10])
 rules = load_config()["rules"]
-items = {h.get("slot", h["date"]): h for h in load_history()}
+_hist = load_history()
+items = {h.get("slot", h["date"]): h for h in _hist}
+from common import published_folder
+_sources = {published_folder(h) for h in _hist}
 for folder in sorted(POSTS_DIR.iterdir()):  # also include prepared, not yet published posts
     f = folder / "post.json"
-    if f.exists() and folder.name not in items:
+    if f.exists() and folder.name not in _sources:
         p = json.loads(f.read_text(encoding="utf-8"))
-        items[folder.name] = {"date": p["date"], "category": p["category"], "topic": p["topic"],
+        items["pending:" + folder.name] = {"date": p["date"], "category": p["category"], "topic": p["topic"],
                               "theme": p["theme"], "pending": True}
 
 window = rules["topic_repeat_days"]

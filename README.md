@@ -14,9 +14,11 @@ One professional post (text + image) per day on Ali Hassan's personal LinkedIn p
 
 Everything runs on GitHub: no computer needs to be on and nothing waits for approval.
 
-Posts are prepared **2 days in advance** (`config.json > schedule.days_ahead`): each "Generate content"
-run writes the first missing post among today, tomorrow and the day after, so `posts/` normally holds
-the next two days, ready to review or edit. Each post is still published on its own date.
+Prepared posts form a **queue** (`scripts/postqueue.py`): each day the **oldest unpublished post** is
+published (so a missed day, e.g. an expired token, never wastes a finished post), and Claude only writes
+a new post when fewer than `days_ahead + 1` (3) posts are waiting. Job posts and "verified today" news
+are dropped from the queue once their date passes. Every run checks the LinkedIn token first: if it
+is expired, nothing is written or published and one "token expired" issue stays open until it's renewed.
 
 GitHub's scheduler can start runs hours late, so both workflows try many times a day:
 "Generate content" every hour 8:20 AM–8:20 PM PKT, "Daily LinkedIn post" at 2:40 PM (waits until

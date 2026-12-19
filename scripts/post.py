@@ -27,7 +27,7 @@ from pathlib import Path
 
 import requests
 
-from common import (ROOT, build_commentary, load_config, load_history, load_post, post_dir,
+from common import (ROOT, build_commentary, published_folder, load_config, load_history, load_post, post_dir,
                     save_history, today_pkt, validate_post)
 from render import LayoutError, render
 
@@ -163,16 +163,28 @@ def wait_until(hhmm_utc: str, max_wait_s: int = 45 * 60) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=today_pkt())
+    ap.add_argument("--date", help="publish this exact post folder (default: today's slot from the queue)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--at", help="publish at this exact PKT time HH:MM (waits up to 90 min)")
     args = ap.parse_args()
-    day = args.date
     cfg = load_config()
     history = load_history()
+    slot = args.date or today_pkt()          # the day this publication counts for
+    if any(h.get("slot", h["date"]) == slot for h in history):
+        print(f"already posted for {slot}; nothing to do (max 1 post per day)")
+        output(status="already_posted")
+        return 0
+    from postqueue import pick
+    day = args.date or pick(slot)            # the prepared folder to publish (oldest waiting)
+    if not day:
+        print(f"::warning::no post prepared for {slot}; skipping today")
+        output(status="missing")
+        return 0
+    if day != slot:
+        print(f"publishing queued post {day} as today's post ({slot})")
 
-    if any(h.get("slot", h["date"]) == day for h in history):
-        print(f"already posted for {day}; nothing to do (max 1 post per day)")
+    if any(published_folder(h) == day for h in history):
+        print(f"post {day} was already published; nothing to do")
         output(status="already_posted")
         return 0
     if os.environ.get("WAIT_FOR_POST_TIME") == "1":
@@ -225,8 +237,19 @@ def main() -> int:
     elif os.environ.get("WAIT_FOR_POST_TIME") == "1":
         wait_until(cfg["schedule"]["post_time_utc"])
 
+    import hashlib
+    fp = hashlib.sha256(token.encode()).hexdigest()[:10]
+    print(f"::notice title=Token fingerprint::{fp} (length {len(token)}); changes whenever the secret is replaced")
+    li = LinkedIn(token, cfg["linkedin"]["api_version"])
+    try:
+        me = li.person_urn()   # checks the token BEFORE claiming the day (no claim/release churn)
+    except TokenExpired as e:
+        print(f"::error::{e}")
+        output(status="token_expired")
+        return 1
+
     record = os.environ.get("RECORD_WITH_GIT") == "1"
-    entry = {"date": day[:10], "slot": day, "category": post["category"], "topic": post["topic"],
+    entry = {"date": slot[:10], "slot": slot, "source": day, "category": post["category"], "topic": post["topic"],
              "theme": post["theme"], "scope": post.get("scope"), "status": "publishing",
              "posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if record:
@@ -234,28 +257,23 @@ def main() -> int:
         # nothing is published, so another run can never post the same day again.
         git("pull", "--rebase", "-q", "origin", "main")
         history = load_history()
-        if any(h.get("slot", h["date"]) == day for h in history):
-            print(f"already posted (or being posted) for {day}; nothing to do")
+        if any(h.get("slot", h["date"]) == slot or h.get("source") == day for h in history):
+            print(f"already posted (or being posted) for {slot}; nothing to do")
             output(status="already_posted")
             return 0
         history.append(entry)
         save_history(history)
-        if not sync_history(f"Publishing {day} [skip ci]"):
+        if not sync_history(f"Publishing {slot} ({day}) [skip ci]"):
             print("::error::could not record the post on GitHub, so it was NOT published (prevents duplicates)")
             output(status="lock_failed")
             return 1
 
     def release() -> None:
         if record:
-            save_history([h for h in load_history() if h.get("slot", h["date"]) != day])
-            sync_history(f"Release {day} after failed publish [skip ci]")
+            save_history([h for h in load_history() if h.get("slot", h["date"]) != slot])
+            sync_history(f"Release {slot} after failed publish [skip ci]")
 
-    import hashlib
-    fp = hashlib.sha256(token.encode()).hexdigest()[:10]
-    print(f"::notice title=Token fingerprint::{fp} (length {len(token)}); changes whenever the secret is replaced")
-    li = LinkedIn(token, cfg["linkedin"]["api_version"])
     try:
-        me = li.person_urn()
         image_urn = li.upload_image(me, image)
         urn = li.create_post(me, text, image_urn, post["image"]["alt"], post["topic"])
     except TokenExpired as e:
@@ -271,13 +289,13 @@ def main() -> int:
         return 1
 
     url = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
-    history = [h for h in load_history() if h.get("slot", h["date"]) != day]
+    history = [h for h in load_history() if h.get("slot", h["date"]) != slot]
     entry.update({"status": "posted", "urn": urn, "url": url,
                   "posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     history.append(entry)
     save_history(history)
     print(f"published: {url or urn}")
-    if record and not sync_history(f"Posted {day}: {url} [skip ci]"):
+    if record and not sync_history(f"Posted {slot} ({day}): {url} [skip ci]"):
         print("::warning::published, but the final link could not be saved; the 'publishing' lock still prevents a repeat")
     output(status="posted", post_url=url)
     return 0

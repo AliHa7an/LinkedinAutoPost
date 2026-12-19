@@ -52,6 +52,11 @@ def post_dir(day: str) -> Path:
     return POSTS_DIR / day
 
 
+def published_folder(h: dict) -> str:
+    """The post folder a history entry published (queued posts record it in "source")."""
+    return h.get("source") or h.get("slot", h.get("date"))
+
+
 def load_post(day: str) -> dict:
     return json.loads((post_dir(day) / "post.json").read_text(encoding="utf-8"))
 
@@ -219,7 +224,7 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
     d = date.fromisoformat(day[:10])
     topic_n, theme_n = _norm(post["topic"]), _norm(post["theme"])
     others = list(history)
-    known = {h.get("slot", h.get("date")) for h in history}
+    known = {published_folder(h) for h in history}
     if POSTS_DIR.exists():
         for f in sorted(POSTS_DIR.glob("*/post.json")):
             slot = f.parent.name
@@ -232,7 +237,7 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
             except Exception:
                 continue
     for h in others:
-        if h.get("slot", h.get("date")) == day:
+        if published_folder(h) == day or (h.get("pending") and h.get("slot") == day):
             continue
         age = abs((d - date.fromisoformat(h["date"])).days)
         when = f"{h['date']}{' (prepared)' if h.get('pending') else ''}"
