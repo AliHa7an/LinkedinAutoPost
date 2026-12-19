@@ -4,12 +4,11 @@
   "scope": "broad",
   "theme": "sky",
   "topic": "pass@k vs pass^k: an agent that succeeds 75% of the time per try passes three runs in a row only about 42% of the time (Anthropic engineering)",
-  "text": "Your agent passes 75% of the time. Will it pass 3 times in a row? About 42%.\n\nAnthropic's guide to evaluating agents separates two metrics:\n\n• pass@k: the chance of at least one correct solution in k attempts\n• pass^k: the chance that all k trials succeed\n\nAt a 75% per-trial rate, three trials all pass about 42% of the time (0.75 × 0.75 × 0.75). Same agent, very different story.\n\nMy rule of thumb: pass@k suits tools where one good answer is enough, like generating candidates you pick from. For anything customer-facing, track pass^k, because users expect it to work every time.\n\nAnd run each trial from a clean environment, or shared state will quietly inflate your score.\n\nWhich of the two does your agent's eval report today?",
+  "text": "Your agent passes 75% of the time. Will it pass 3 times in a row? About 42% (0.75³).\n\npass@k: one success in k tries. pass^k: all k succeed. Users feel pass^k.\n\nWhich of the two does your agent's eval report today?",
   "hashtags": [
     "#AIAgents",
     "#LLM",
-    "#AI",
-    "#SoftwareEngineering"
+    "#AI"
   ],
   "image": {
     "file": "image.html",

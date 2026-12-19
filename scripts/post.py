@@ -174,6 +174,11 @@ def main() -> int:
         print(f"already posted for {slot}; nothing to do (max 1 post per day)")
         output(status="already_posted")
         return 0
+    from common import is_off_day
+    if not args.date and is_off_day(slot):
+        print(f"{slot} is a day off (config.json > schedule.off_days); nothing to publish")
+        output(status="day_off")
+        return 0
     from postqueue import pick
     day = args.date or pick(slot)            # the prepared folder to publish (oldest waiting)
     if not day:

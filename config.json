@@ -7,7 +7,11 @@
   "schedule": {
     "timezone": "Asia/Karachi",
     "post_time_utc": "10:00",
-    "note": "10:00 UTC = 3:00 PM PKT. Each day's post is written fresh that morning (so it can cover current news); older unpublished posts are a fallback pool used only if that fails."
+    "note": "10:00 UTC = 3:00 PM PKT. Each day's post is written fresh that morning (so it can cover current news); older unpublished posts are a fallback pool used only if that fails. No posts on off_days.",
+    "off_days": [
+      "Wednesday",
+      "Sunday"
+    ]
   },
   "linkedin": {
     "api_version": "202607",
@@ -28,11 +32,11 @@
   },
   "rules": {
     "max_posts_per_day": 1,
-    "text_min_chars": 350,
-    "text_max_chars": 1300,
+    "text_min_chars": 120,
+    "text_max_chars": 300,
     "hook_max_chars": 140,
     "hashtags_min": 3,
-    "hashtags_max": 5,
+    "hashtags_max": 3,
     "max_emojis": 5,
     "topic_repeat_days": 3650,
     "theme_repeat_days": 2,
@@ -132,8 +136,8 @@
       "sequence-diagram",
       "flow-steps"
     ],
-    "paragraph_max_chars": 280,
-    "max_paragraphs": 9,
+    "paragraph_max_chars": 200,
+    "max_paragraphs": 4,
     "themes": [
       "classic",
       "classic-dark",

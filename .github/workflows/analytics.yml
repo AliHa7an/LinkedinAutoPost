@@ -1,0 +1,48 @@
+name: Learn from post performance
+
+# Daily before the first content run (7:50 AM PKT), and whenever a LinkedIn analytics export is
+# uploaded to data/analytics/. Collects numbers (official API if permitted, else the export file),
+# then rewrites data/LEARNINGS.md, which every content run reads. No Claude tokens are used.
+on:
+  schedule:
+    - cron: '50 2 * * *'
+  push:
+    branches: [main]
+    paths: ['data/analytics/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests openpyxl
+      - name: Collect numbers and update learnings
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_ANALYTICS_TOKEN: ${{ secrets.LINKEDIN_ANALYTICS_TOKEN }}
+        run: |
+          cd scripts
+          python analytics.py
+          python learn.py
+          echo '### Learnings' >> "$GITHUB_STEP_SUMMARY"; cat ../data/LEARNINGS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/performance.json data/LEARNINGS.md
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "Update post performance and learnings"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done

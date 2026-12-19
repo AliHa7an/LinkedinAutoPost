@@ -4,8 +4,12 @@
   "scope": "broad",
   "theme": "sky",
   "topic": "Promise.all rejects on the first failure and doesn't cancel the rest: use Promise.allSettled when you need every outcome",
-  "text": "One failed request shouldn't blank your whole dashboard. Promise.all() does exactly that.\n\nPromise.all() rejects immediately when any input rejects, with the first reason. The other operations aren't cancelled. They keep running and their results are thrown away (MDN).\n\nPromise.allSettled() waits for every promise and gives you one object each, in input order:\n\nconst results = await Promise.allSettled([getUser(), getOrders()]);\n// { status: \"fulfilled\", value } or { status: \"rejected\", reason }\n\nMy rule of thumb: Promise.all when the tasks depend on each other and a partial result is useless. Promise.allSettled when they're independent and you can render what succeeded. One catch: results come back by position, so don't mix up the order when you destructure.\n\nWhere do you still reach for Promise.all, and where did allSettled replace it?",
-  "hashtags": ["#JavaScript", "#WebDevelopment", "#NodeJS", "#SoftwareEngineering"],
+  "text": "One failed request shouldn't blank your whole dashboard.\n\nPromise.all() rejects on the first failure, and the other calls keep running with their results thrown away. For independent calls, Promise.allSettled() keeps every result.\n\nWhere did allSettled replace Promise.all in your code?",
+  "hashtags": [
+    "#JavaScript",
+    "#WebDevelopment",
+    "#Programming"
+  ],
   "image": {
     "file": "image.html",
     "visual_type": "code-comparison",

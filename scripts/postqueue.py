@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import sys
 
-from common import POSTS_DIR, load_history, published_folder, today_pkt
+from common import POSTS_DIR, is_off_day, load_history, published_folder, today_pkt
 
 
 def consumed(history: list[dict]) -> set[str]:
@@ -42,7 +42,9 @@ def waiting(today: str, history: list[dict] | None = None) -> list[str]:
 
 
 def pick(today: str) -> str:
-    """Today's fresh post if it's ready, otherwise the oldest post in the fallback pool."""
+    """Today's fresh post if it's ready, otherwise the oldest post in the fallback pool (none on off days)."""
+    if is_off_day(today):
+        return ""
     q = waiting(today)
     if today in q:
         return today
@@ -53,7 +55,9 @@ def pick(today: str) -> str:
 
 
 def next_date(today: str) -> str:
-    """Write today's post unless it exists or today's slot has already been published."""
+    """Write today's post unless it's an off day, it exists, or today's slot has already been published."""
+    if is_off_day(today):
+        return ""
     done = any((h.get("slot") or h.get("date")) == today for h in load_history())
     if done or (POSTS_DIR / today / "post.json").exists():
         return ""
@@ -70,5 +74,5 @@ if __name__ == "__main__":
     else:
         q = waiting(today)
         print(f"{len(q)} posts in the fallback pool (oldest first): {', '.join(q) or 'none'}")
-        print(f"publish today: {pick(today) or 'nothing ready'}")
+        print(f"publish today: {'day off' if is_off_day(today) else (pick(today) or 'nothing ready')}")
         print(f"next post to write: {next_date(today) or 'none (written or already published)'}")

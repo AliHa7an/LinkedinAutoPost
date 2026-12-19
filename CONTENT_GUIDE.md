@@ -32,7 +32,7 @@ meet it) or `"niche"` (one flag/option; max 1 per 7 days, open with the problem,
 
 ## Depth: what makes it intelligent, not a summary
 
-Every post carries all four, each verified:
+Every post carries all four, each verified; the text holds 1–2, the image holds the rest:
 1. **The mechanism:** one plain sentence on how it works under the hood (what is signed, cached,
    compared, retried, streamed, and by whom). This is what readers save.
 2. **The non-obvious part:** the limit, default, cost or failure mode most people will miss.
@@ -42,20 +42,28 @@ Hook leads with the consequence, not the announcement ("A leaked app key no long
 beats "GitHub announced…"). The image must teach on its own: someone who only sees it should get
 the mechanism. If the topic is "how X works", draw it (`sequence.html` or `flow-steps.html`).
 
+## Learn from the numbers
+
+"What works for this audience" (above, from real impressions and engagement) beats any general
+advice here: pick the hook style, angle and layout that perform above median, avoid the patterns of
+the weakest posts. Never repeat a topic because it did well; repeat what made it work.
+
 ## Facts
 
 Every claim comes from a page opened in this run and listed in `sources`. Can't verify → drop it.
 No estimates, no "most teams…", don't strengthen the source's wording, code must be correct. "New",
 "beta", "just launched" only with `status_verified_today`. Give older launches their year.
 
-## Text
+## Text: short, 300 characters max (enforced), aim 180–280
 
-Hook ≤140 chars (surprising verified fact, sharp opinion, common mistake) → short body (1–2 sentence
-paragraphs, a 3–5 point list or a short code block) → Ali's judgment → **the last paragraph is a
-specific question** (6+ words) that invites real experience (never "Thoughts?"). Hashtags go ONLY in
-the `hashtags` list (they're appended automatically), never in `text`. 600–1,100 chars, ≤9 paragraphs, code ≤8 lines; the
-image carries the detail. No links in text, no engagement bait. 3–5 hashtags, one broad + focused
-(`#AI #LLM #SoftwareEngineering`, `#TypeScript #NodeJS #WebDevelopment`, `#CyberSecurity #DevOps`).
+LinkedIn cuts posts at about 210 characters; the image carries the detail. Exactly this shape,
+2–3 short paragraphs:
+1. **Hook** (≤140 chars): the consequence or the surprising fact, not the announcement.
+2. **One insight line:** the mechanism or the non-obvious part, with one concrete detail (a number,
+   a name, a date).
+3. **A specific question** (6+ words) that invites real experience (never "Thoughts?").
+No lists, no code, no links, no engagement bait in the text. Exactly 3 hashtags in the `hashtags`
+list only (they're appended automatically): one broad + two focused (`#AI #LLM #AIAgents`).
 
 ## Image
 

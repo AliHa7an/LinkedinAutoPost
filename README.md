@@ -94,3 +94,25 @@ python post.py --date 2026-09-28 --dry-run
 | content generation failed | the Claude run errored (often an expired `CLAUDE_CODE_OAUTH_TOKEN`) | Open the run; renew the token with `claude setup-token` if needed; re-run Generate content |
 | No post was prepared | no post existed by 6 PM PKT | Check the Generate content runs |
 | auto-post failed | API or network error | Re-run the workflow with dry run off |
+
+## Off days and length
+
+No posts on **Wednesday and Sunday** (`config.json > schedule.off_days`). Post text is **max 300
+characters** (enforced) plus 3 hashtags; the image carries the detail.
+
+## Self-learning from post numbers
+
+`Learn from post performance` (`.github/workflows/analytics.yml`) runs daily at 7:50 AM PKT and whenever
+a file lands in `data/analytics/`. It collects each post's impressions and engagement
+(`scripts/analytics.py` → `data/performance.json`) and writes `data/LEARNINGS.md` (`scripts/learn.py`):
+the best and weakest posts and which layouts, lengths, categories and themes are above or below the
+median. Every content run reads it and leans towards what works. No Claude tokens are used.
+
+Where the numbers come from (both official; no scraping):
+1. **Your LinkedIn export (works today):** LinkedIn → your profile → Analytics → Content (Post
+   impressions) → choose "Past 365 days" → **Export**. Upload the .xlsx to `data/analytics/` on GitHub
+   (Add file → Upload files). Any file name. Do it every week or two.
+2. **Automatic (needs LinkedIn approval):** the API `memberCreatorPostAnalytics` needs the
+   `r_member_postAnalytics` permission (Community Management API product, applied for in the LinkedIn
+   developer portal). Once you have a token with it, add it as the secret `LINKEDIN_ANALYTICS_TOKEN`;
+   then the export is no longer needed.

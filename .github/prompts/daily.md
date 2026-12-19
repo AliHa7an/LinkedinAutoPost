@@ -24,7 +24,7 @@ them, `data/history.json` or old post folders again.
 
 Put independent tool calls in ONE message. No exploring, no extra reads, no TodoWrite.
 
-1. **Turn 1, verify:** choose the post from the digest and the brief (before any tool call), then in
+1. **Turn 1, verify:** choose the post from the digest, the learnings and the brief (before any tool call), then in
    ONE message: WebFetch the official page (max 3 fetches; WebSearch only for an evergreen post, max 2)
    + `Read` the one `design/examples/*.html` you'll copy.
 2. **Turn 2, write:** `posts/<target>/post.json` AND `posts/<target>/image.html` in ONE message.

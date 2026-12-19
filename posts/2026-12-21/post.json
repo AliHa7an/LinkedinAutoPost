@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "category": "security",
+  "scope": "broad",
+  "theme": "midnight",
+  "topic": "GitHub Apps workload federation: Actions workflows authenticate with OIDC instead of a stored app private key",
+  "text": "A GitHub App private key in Actions secrets is a long-lived credential: leak it and tokens can be minted until you rotate.\n\nGitHub's Dec 18, 2026 preview lets a workflow swap its OIDC token for a short-lived app token instead.\n\nHow many long-lived keys sit in your CI secrets?",
+  "hashtags": [
+    "#GitHubActions",
+    "#DevSecOps",
+    "#CyberSecurity"
+  ],
+  "image": {
+    "file": "image.html",
+    "visual_type": "news-card",
+    "animated": false,
+    "alt": "News card: GitHub Apps now trust Actions workflows via OIDC, no private key in secrets, signed Ali Hassan, alihexan.com"
+  },
+  "sources": [
+    "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+  ]
+}

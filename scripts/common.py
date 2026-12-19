@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
-HISTORY_FILE = ROOT / "data" / "history.json"
+DATA_DIR = ROOT / "data"
+HISTORY_FILE = DATA_DIR / "history.json"
 PKT = timezone(timedelta(hours=5))
 
 URL_RE = re.compile(r"(https?://|www\.)\S+", re.I)
@@ -69,6 +70,12 @@ def _norm(s: str) -> str:
 def build_commentary(post: dict) -> str:
     """Final text exactly as it will appear on LinkedIn (hashtags appended)."""
     return post["text"].rstrip() + "\n\n" + " ".join(post["hashtags"])
+
+
+def is_off_day(day: str) -> bool:
+    """No posts on these weekdays (config.json > schedule.off_days)."""
+    off = load_config()["schedule"].get("off_days", [])
+    return date.fromisoformat(day[:10]).strftime("%A") in off
 
 
 def style_warnings(post: dict, rules: dict) -> list[str]:
@@ -146,6 +153,10 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
             errors.append("job posts may contain at most one link")
     elif urls:
         errors.append("no links in the post text (hurts reach); keep sources in 'sources'")
+
+    if len(text) > rules["text_max_chars"]:
+        errors.append(f"text is {len(text)} chars; max {rules['text_max_chars']} (keep the hook, one insight and the "
+                      f"question; the image carries the detail)")
 
     low = text.lower()
     for phrase in rules["banned_phrases"]:

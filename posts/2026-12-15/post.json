@@ -1,9 +1,23 @@
 {
-  "date": "2026-12-15", "category": "architecture", "scope": "broad", "theme": "blueprint",
+  "date": "2026-12-15",
+  "category": "architecture",
+  "scope": "broad",
+  "theme": "blueprint",
   "topic": "Cache stampede: one hot key expires and every request hits the database; coalesce requests and use soft and hard TTLs (AWS Builders' Library)",
-  "text": "A cache doesn't just speed things up. It can hide how much load your database can't take.\n\nWhen a hot key expires (or a server starts with an empty cache), many requests need the same uncached resource at once. All of them hit the database. AWS's Builders' Library calls this a thundering herd, and says it can lead to throttling or brownouts of the dependency.\n\nTwo fixes from that article:\n• Request coalescing: only one pending request is out for an uncached resource, and the rest wait for its result.\n• Soft and hard TTLs: refresh after the soft TTL, but if the downstream fails, keep serving the cached data until the hard TTL.\n\nMy rule of thumb: for hot keys, serve slightly stale data while one request refreshes it. Add random jitter to TTLs so keys don't all expire together. I'd skip this for data where stale is wrong, like balances or permissions.\n\nHow do you handle hot-key expiry in your stack: coalescing, stale-while-revalidate, or something else?",
-  "hashtags": ["#SystemDesign", "#SoftwareArchitecture", "#Backend", "#Caching"],
-  "image": {"file": "image.html", "visual_type": "flow-diagram", "animated": false,
-            "alt": "Diagram: many requests hit an expired cache key; coalescing lets one request reach the database, signed Ali Hassan, alihexan.com"},
-  "sources": ["https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"]
+  "text": "When a hot cache key expires, every waiting request hits your database at once. AWS calls it a thundering herd.\n\nLet one request refresh the key and serve slightly stale data meanwhile. Not for balances or permissions.\n\nHow does your stack handle hot-key expiry?",
+  "hashtags": [
+    "#SystemDesign",
+    "#Backend",
+    "#Caching"
+  ],
+  "image": {
+    "file": "image.html",
+    "visual_type": "flow-diagram",
+    "animated": false,
+    "alt": "Diagram: many requests hit an expired cache key; coalescing lets one request reach the database, signed Ali Hassan, alihexan.com"
+  },
+  "sources": [
+    "https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+  ]
 }

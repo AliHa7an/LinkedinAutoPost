@@ -140,6 +140,9 @@ jobs:
             echo "## What's new (scripts/news.py, official feeds)"
             (cd scripts && timeout 90 python news.py "${DATE:0:10}") || echo "(news digest unavailable: use WebSearch)"
             echo
+            echo "## What works for this audience (data/LEARNINGS.md, from real post numbers)"
+            cat data/LEARNINGS.md 2>/dev/null || echo "No data yet."
+            echo
             echo "## Recent posts (scripts/recent.py)"
             (cd scripts && python recent.py "${DATE:0:10}")
             echo
