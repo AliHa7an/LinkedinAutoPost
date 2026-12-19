@@ -1,33 +1,59 @@
-name: LinkedIn token expiry reminder
+name: LinkedIn token check
 
+# Daily: is the token valid, and how many days are left? The expiry date is tracked automatically
+# (data/token.json, from when the secret last changed). Opens or closes issues as needed.
 on:
   schedule:
-    - cron: "15 5 * * 1"   # Mondays 10:15 AM PKT
+    - cron: "15 5 * * *"   # 10:15 AM PKT daily (~10 seconds)
   workflow_dispatch:
 
 permissions:
+  contents: write
   issues: write
 
 jobs:
-  remind:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Open an issue when the token expires within 10 days
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Check token
+        id: t
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+        run: cd scripts && python token_check.py
+      - name: Save new expiry date
+        if: steps.t.outputs.changed == 'true'
+        run: |
+          git config user.name "linkedin-autopost-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/token.json
+          git commit -m "Token renewed: expires ${{ steps.t.outputs.expires_on }} [skip ci]"
+          git pull --rebase -q origin main && git push -q
+      - name: Open or close issues
         env:
           GH_TOKEN: ${{ github.token }}
+          VALID: ${{ steps.t.outputs.valid }}
+          DAYS: ${{ steps.t.outputs.days_left }}
+          EXP: ${{ steps.t.outputs.expires_on }}
         run: |
-          EXP=$(python3 -c "import json;print(json.load(open('config.json'))['token']['expires_on'])")
-          DAYS=$(( ( $(date -d "$EXP" +%s) - $(date +%s) ) / 86400 ))
-          echo "Token expires on $EXP ($DAYS days left)"
-          if [ "$DAYS" -le 10 ]; then
-            if gh issue list --state open --search "LinkedIn token renewal in:title" --json number --jq 'length' | grep -qv '^0$'; then
-              echo "Reminder issue already open"; exit 0
-            fi
-            gh issue create --title "LinkedIn token renewal due ($EXP, $DAYS days left)" --body "Posting stops when the token expires. Takes about 2 minutes:
-          1. Open https://www.linkedin.com/developers/tools/oauth/token-generator
-          2. App: Posting Automatically. Scopes: openid, profile, w_member_social. Request access token, Allow.
-          3. GitHub > Settings > Secrets and variables > Actions > LINKEDIN_ACCESS_TOKEN > Update, paste the new token.
-          4. In config.json set token.expires_on to today + 60 days, commit.
-          5. Close this issue."
+          open_count() { gh issue list --state open --search "\"$1\" in:title" --json number --jq length; }
+          close_all() { for n in $(gh issue list --state open --search "\"$1\" in:title" --json number --jq '.[].number'); do gh issue close "$n" --comment "$2"; done; }
+          EXPIRED="LinkedIn token expired or missing: renew it"
+          RENEW="LinkedIn token renewal due"
+          if [ "$VALID" != "true" ]; then
+            [ "$(open_count "$EXPIRED")" = "0" ] && gh issue create --title "$EXPIRED" --body "LinkedIn rejects the token, so posting is paused (posts stay queued). Renew it: see README > Every 60 days."
+            exit 0
           fi
+          close_all "$EXPIRED" "Token works again (expires $EXP). Posting resumes automatically."
+          if [ "$DAYS" -gt 10 ]; then close_all "$RENEW" "Token renewed, expires $EXP."; exit 0; fi
+          [ "$(open_count "$RENEW")" = "0" ] && gh issue create --title "$RENEW ($EXP, $DAYS days left)" --body "Posting stops when the token expires. 2 minutes:
+          1. https://www.linkedin.com/developers/tools/oauth/token-generator : app Posting Automatically, scopes openid, profile, w_member_social, Request access token, Allow.
+          2. GitHub > Settings > Secrets and variables > Actions > LINKEDIN_ACCESS_TOKEN > Update, paste it.
+          The new expiry date is picked up automatically."
+          exit 0

@@ -57,12 +57,13 @@ Start a run manually: Actions > Generate content > Run workflow (optional date +
 ## Every 60 days: renew the token (2 minutes)
 
 LinkedIn tokens for self-serve apps expire after 60 days and cannot be refreshed automatically.
-A reminder issue opens 10 days before `config.json > token.expires_on`.
+A daily check verifies the token with LinkedIn and opens a reminder issue 10 days before expiry
+(tracked automatically in `data/token.json`); it also closes the "token expired" issue once a new token works.
 
 1. https://www.linkedin.com/developers/tools/oauth/token-generator, app *Posting Automatically*,
    scopes `openid`, `profile`, `w_member_social`, Request access token, Allow.
 2. Update the `LINKEDIN_ACCESS_TOKEN` secret.
-3. Set `token.expires_on` in `config.json` to today + 60 days.
+3. Nothing else: the daily "LinkedIn token check" notices the new token and resets the expiry date.
 
 ## Manual controls
 

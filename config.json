@@ -15,8 +15,7 @@
     "visibility": "PUBLIC"
   },
   "token": {
-    "expires_on": "2026-11-26",
-    "note": "Update this date (+60 days) every time you generate a new LinkedIn token."
+    "note": "Expiry is tracked automatically in data/token.json by the daily 'LinkedIn token check' workflow."
   },
   "image": {
     "width": 1080,
