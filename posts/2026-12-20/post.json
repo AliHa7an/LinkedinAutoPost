@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-20", "category": "security", "scope": "broad", "theme": "midnight",
+  "topic": "GitHub Apps workload federation: Actions workflows authenticate with OIDC instead of a stored app private key",
+  "text": "A GitHub App private key in Actions secrets is a long-lived credential. If it leaks, attackers can mint tokens until you rotate it.\n\nOn Dec 18, 2026 GitHub announced a public preview that removes it: a workflow's OIDC token is exchanged for a short-lived installation token, scoped to what the app installation was granted.\n\nHow to switch:\n1. Add a workload federation policy on the app (repo, workflow file, branch, event types)\n2. Use actions/create-github-app-token v3.5.0+ with client-id and no private-key\n3. Grant id-token: write\n4. Delete the private key secret once every workflow is migrated\n\nLimits to know: private apps installed only on their own org, same-org workflows, and 10 policies per app. Each policy trusts one workflow file on one branch.\n\nIt's a preview, so I'd migrate one low-risk workflow first and keep the old key until the rest are proven.\n\nHow many long-lived keys are sitting in your CI secrets right now?",
+  "hashtags": ["#CyberSecurity", "#GitHubActions", "#DevOps", "#CICD"],
+  "image": {"file": "image.html", "visual_type": "news-card", "animated": false,
+            "alt": "News card: GitHub Apps now trust Actions workflows via OIDC, no private key in secrets, signed Ali Hassan, alihexan.com"},
+  "news": {"what": "GitHub Apps can trust Actions workflows as credentials via OIDC workload federation (public preview)", "date": "2026-12-18", "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"},
+  "status_verified_today": true,
+  "sources": ["https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"]
+}

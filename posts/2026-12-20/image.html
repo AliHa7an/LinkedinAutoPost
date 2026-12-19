@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-midnight">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Security</div></header>
+  <div>
+    <div class="newsbar"><span class="new">New</span><span>GitHub Changelog · Dec 18, 2026</span></div>
+    <h1>Apps trust workflows: <em>no private key in secrets</em></h1>
+  </div>
+  <main>
+    <div class="tiles">
+      <div><b>OIDC</b><span>token swapped for a short-lived token</span></div>
+      <div><b>v3.5.0+</b><span>create-github-app-token</span></div>
+      <div><b>10</b><span>policies per app (preview)</span></div>
+    </div>
+    <div class="panel bad"><div class="label bad">✗ Before</div><pre>with:
+  private-key: ${{ secrets.APP_KEY }}</pre></div>
+    <div class="panel good"><div class="label good">✓ Now</div><pre>permissions:
+  id-token: write
+with:
+  client-id: ${{ vars.APP_CLIENT_ID }}</pre></div>
+    <div class="takeaway">Migrate one workflow first, then delete the key.</div>
+  </main>
+  <footer><b>alihexan.com</b><span>Source: GitHub Changelog</span></footer>
+</body></html>
