@@ -110,8 +110,9 @@ median. Every content run reads it and leans towards what works. No Claude token
 
 Where the numbers come from (both official; no scraping):
 1. **Your LinkedIn export (works today):** LinkedIn → your profile → Analytics → Content (Post
-   impressions) → choose "Past 365 days" → **Export**. Upload the .xlsx to `data/analytics/` on GitHub
-   (Add file → Upload files). Any file name. Do it every week or two.
+   impressions) → choose "Past 365 days" → **Export**. Send the .xlsx to Claude in chat (don't upload it
+   to GitHub: this repo is public and the export contains audience demographics). Claude runs
+   `analytics.py` + `learn.py` and commits only the per-post numbers. Every week or two.
 2. **Automatic (needs LinkedIn approval):** the API `memberCreatorPostAnalytics` needs the
    `r_member_postAnalytics` permission (Community Management API product, applied for in the LinkedIn
    developer portal). Once you have a token with it, add it as the secret `LINKEDIN_ANALYTICS_TOKEN`;

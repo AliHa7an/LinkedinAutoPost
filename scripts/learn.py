@@ -22,7 +22,7 @@ def rows() -> list[dict]:
         if (DATA_DIR / "performance.json").exists() else {}
     out = []
     for h in load_history():
-        if h.get("status") != "posted":
+        if not h.get("urn") or h.get("status") not in (None, "posted"):
             continue
         rec = None
         for key in (h.get("slot"), h.get("date"), published_folder(h)):
@@ -40,12 +40,12 @@ def rows() -> list[dict]:
             p = json.loads(f.read_text())
         img = p.get("image", {})
         eng = rec.get("engagements")
-        if eng is None:
+        if eng is None and "reaction" in rec:
             eng = sum(rec.get(k, 0) for k in ("reaction", "comment", "reshare"))
         text = p.get("text", "")
         out.append({
             "day": h.get("slot") or h["date"], "impressions": rec["impressions"], "eng": eng,
-            "rate": eng / rec["impressions"] if rec["impressions"] else 0,
+            "rate": eng / rec["impressions"] if eng is not None and rec["impressions"] else None,
             "comments": rec.get("comment"), "category": h.get("category") or p.get("category"),
             "theme": h.get("theme") or p.get("theme"), "layout": img.get("visual_type", "?"),
             "motion": "animated" if img.get("animated") else "still",
@@ -62,10 +62,12 @@ def group(data: list[dict], key: str, med_imp: float) -> list[str]:
     lines = []
     for k, rs in sorted(g.items(), key=lambda kv: -st.median(x["impressions"] for x in kv[1])):
         mi = st.median(x["impressions"] for x in rs)
-        mr = st.median(x["rate"] for x in rs) * 100
+        rates = [x["rate"] for x in rs if x["rate"] is not None]
+        mr = st.median(rates) * 100 if rates else None
         tag = "above" if mi > med_imp * 1.15 else ("below" if mi < med_imp * 0.85 else "around")
         weak = " (weak signal, n<3)" if len(rs) < 3 else ""
-        lines.append(f"  - {k}: {mi:,.0f} impressions, {mr:.1f}% engagement, n={len(rs)}: {tag} median{weak}")
+        er = f"{mr:.1f}% engagement" if mr is not None else "engagement n/a"
+        lines.append(f"  - {k}: {mi:,.0f} impressions, {er}, n={len(rs)}: {tag} median{weak}")
     return lines
 
 
@@ -77,15 +79,16 @@ def main() -> None:
                        "Follow the brief.\n")
         print(f"{len(data)} posts with data: not enough yet"); return
     med_imp = st.median(r["impressions"] for r in data)
-    med_rate = st.median(r["rate"] for r in data) * 100
-    best = sorted(data, key=lambda r: (r["impressions"] * (1 + 10 * r["rate"])), reverse=True)
+    med_rate = st.median([r["rate"] for r in data if r["rate"] is not None] or [0]) * 100
+    best = sorted(data, key=lambda r: (r["impressions"] * (1 + 10 * (r["rate"] or 0))), reverse=True)
+    fmt = lambda r: f"{r['rate']*100:.1f}%" if r["rate"] is not None else "n/a"
     L = [f"# What works for this audience (auto-updated {date.today()}, {len(data)} posts with numbers)", "",
          f"Median: {med_imp:,.0f} impressions, {med_rate:.1f}% engagement. Lean towards what's above median; "
          "don't copy a topic, copy the pattern (hook style, angle, layout). Weak signals are hints, not rules.", "",
          "Best posts (impressions | engagement | layout | hook):"]
-    L += [f"  - {r['impressions']:,} | {r['rate']*100:.1f}% | {r['layout']} | {r['hook']}" for r in best[:5]]
+    L += [f"  - {r['impressions']:,} | {fmt(r)} | {r['layout']} | {r['hook']}" for r in best[:5]]
     L += ["", "Weakest posts (avoid these patterns):"]
-    L += [f"  - {r['impressions']:,} | {r['rate']*100:.1f}% | {r['layout']} | {r['hook']}" for r in best[-3:]]
+    L += [f"  - {r['impressions']:,} | {fmt(r)} | {r['layout']} | {r['hook']}" for r in best[-3:]]
     for key, title in (("kind", "News vs evergreen"), ("length", "Text length"), ("motion", "Animated vs still"),
                        ("layout", "Layout"), ("category", "Category"), ("theme", "Theme")):
         L += ["", f"{title}:"] + group(data, key, med_imp)[:8]

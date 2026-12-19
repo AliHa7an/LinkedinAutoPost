@@ -1,4 +1,319 @@
 {
- "api": "no permission (HTTP 403): needs r_member_postAnalytics",
- "posts": {}
+ "api": "no token",
+ "posts": {
+  "2025-08-16": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_technology-ai-leadership-share-7362389278162583553-cTQq",
+   "fetched_on": "2026-12-20",
+   "impressions": 55,
+   "source": "export"
+  },
+  "2025-08-26": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_1-nestjs-brings-structure-typescript-share-7366055093177057280-G_IU",
+   "fetched_on": "2026-12-20",
+   "impressions": 130,
+   "source": "export"
+  },
+  "2026-07-11": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-conversationalai-softwareengineering-share-7481730035431895040-9zs9",
+   "fetched_on": "2026-12-20",
+   "impressions": 106,
+   "source": "export"
+  },
+  "2026-07-12": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_softwareengineering-performance-webdevelopment-share-7481731690827264000-RfVo",
+   "fetched_on": "2026-12-20",
+   "impressions": 113,
+   "source": "export"
+  },
+  "2026-07-14": {
+   "engagements": 4,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-llm-rag-share-7481732380505010176-kY7b",
+   "fetched_on": "2026-12-20",
+   "impressions": 61,
+   "source": "export"
+  },
+  "2026-07-16": {
+   "engagements": 3,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_leadership-mentorship-engineering-share-7481733468889178112-vTnG",
+   "fetched_on": "2026-12-20",
+   "impressions": 69,
+   "source": "export"
+  },
+  "2026-07-17": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-agenticai-softwareengineering-share-7481752482801709057-uhSX",
+   "fetched_on": "2026-12-20",
+   "impressions": 67,
+   "source": "export"
+  },
+  "2026-07-21": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-voiceai-conversationalai-share-7481760930125701120-V_h0",
+   "fetched_on": "2026-12-20",
+   "impressions": 75,
+   "source": "export"
+  },
+  "2026-07-26": {
+   "engagements": 2,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-startups-softwaredevelopment-share-7481759459493531648-Wplx",
+   "fetched_on": "2026-12-20",
+   "impressions": 146,
+   "source": "export"
+  },
+  "2026-08-05": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-artificialintelligence-innovation-share-7489915741857722368-zQPJ",
+   "fetched_on": "2026-12-20",
+   "impressions": 128,
+   "source": "export"
+  },
+  "2026-08-27": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-engineering-architecture-share-7497744693154246656-dpxa",
+   "fetched_on": "2026-12-20",
+   "impressions": 310,
+   "source": "export"
+  },
+  "2026-08-29": {
+   "engagements": 28,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_softwareengineering-fullstackdevelopment-share-7499017274708885504-98pc",
+   "fetched_on": "2026-12-20",
+   "impressions": 2989,
+   "source": "export"
+  },
+  "2026-09-09": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ai-artificialintelligence-futureofwork-share-7503372827945824256-yKz9",
+   "fetched_on": "2026-12-20",
+   "impressions": 95,
+   "source": "export"
+  },
+  "2026-09-22": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_we-are-still-thinking-of-ai-as-a-tool-that-share-7508016888719773697-pbQl",
+   "fetched_on": "2026-12-20",
+   "impressions": 71,
+   "source": "export"
+  },
+  "2026-09-23": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_ugcPost-7508463639113150464-vZV8",
+   "fetched_on": "2026-12-20",
+   "impressions": 51,
+   "source": "export"
+  },
+  "2026-09-27": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_idempotent-webhook-handlers-handling-duplicate-share-7509959093596348416-j70u",
+   "fetched_on": "2026-12-20",
+   "impressions": 135,
+   "source": "export"
+  },
+  "2026-09-28-extra": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_typescripts-satisfies-operator-validating-share-7510332489455013888-jn8p",
+   "fetched_on": "2026-12-20",
+   "impressions": 144,
+   "source": "export"
+  },
+  "2026-09-29": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_github-actions-script-injection-pass-untrusted-share-7510658747535556609-KXXZ",
+   "fetched_on": "2026-12-20",
+   "impressions": 203,
+   "source": "export"
+  },
+  "2026-09-30": {
+   "engagements": 4,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_structuredclone-vs-jsonparsejsonstringify-share-7511094044194680832-W2Wu",
+   "fetched_on": "2026-12-20",
+   "impressions": 1544,
+   "source": "export"
+  },
+  "2026-10-01": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_structuring-prompts-with-xml-tags-separating-share-7511367196460077056-xHgl",
+   "fetched_on": "2026-12-20",
+   "impressions": 82,
+   "source": "export"
+  },
+  "2026-10-02": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_github-actions-concurrency-groups-default-share-7511816986692194304-rLI5",
+   "fetched_on": "2026-12-20",
+   "impressions": 83,
+   "source": "export"
+  },
+  "2026-10-03": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_git-push-force-with-lease-vs-force-and-share-7512154420718198784-tjBW",
+   "fetched_on": "2026-12-20",
+   "impressions": 197,
+   "source": "export"
+  },
+  "2026-10-04": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_dependabot-cooldown-delaying-version-updates-share-7512526681392422912-luRa",
+   "fetched_on": "2026-12-20",
+   "impressions": 91,
+   "source": "export"
+  },
+  "2026-10-05": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_transactional-outbox-saving-the-order-and-share-7512821647595450368-5im2",
+   "fetched_on": "2026-12-20",
+   "impressions": 82,
+   "source": "export"
+  },
+  "2026-10-06": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_typescript-54-noinfer-stopping-a-secondary-share-7513181567221927938-yCOP",
+   "fetched_on": "2026-12-20",
+   "impressions": 88,
+   "source": "export"
+  },
+  "2026-10-08": {
+   "engagements": 2,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_arrayprototypetosorted-vs-sort-sort-share-7513910769852469248-5Zog",
+   "fetched_on": "2026-12-20",
+   "impressions": 250,
+   "source": "export"
+  },
+  "2026-10-11": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_promiseall-vs-promiseallsettled-one-rejection-share-7514989083950198784-2_xH",
+   "fetched_on": "2026-12-20",
+   "impressions": 114,
+   "source": "export"
+  },
+  "2026-10-12": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_small-pull-requests-why-googles-code-review-share-7515364163397902336-xhpA",
+   "fetched_on": "2026-12-20",
+   "impressions": 133,
+   "source": "export"
+  },
+  "2026-10-13": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_retries-amplify-outages-backoff-with-jitter-share-7515722740956483585-unYL",
+   "fetched_on": "2026-12-20",
+   "impressions": 82,
+   "source": "export"
+  },
+  "2026-10-14": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_reducing-chatbot-hallucinations-permission-share-7516143858024509440-f5oH",
+   "fetched_on": "2026-12-20",
+   "impressions": 62,
+   "source": "export"
+  },
+  "2026-10-16": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_fetch-resolves-on-http-404500-check-responseok-share-7516849633957093376-KNLI",
+   "fetched_on": "2026-12-20",
+   "impressions": 128,
+   "source": "export"
+  },
+  "2026-10-17": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_workflow-or-agent-anthropics-advice-start-share-7517196029096656896-aZzh",
+   "fetched_on": "2026-12-20",
+   "impressions": 71,
+   "source": "export"
+  },
+  "2026-10-18": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_few-shot-prompting-3-5-relevant-diverse-share-7517564645692387328-to_b",
+   "fetched_on": "2026-12-20",
+   "impressions": 91,
+   "source": "export"
+  },
+  "2026-10-19": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_dateparse-date-only-iso-strings-are-utc-share-7517987592940994560-FzCt",
+   "fetched_on": "2026-12-20",
+   "impressions": 90,
+   "source": "export"
+  },
+  "2026-10-20": {
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_nodejs-release-status-production-apps-should-share-7518315095882665984-Yn3o",
+   "fetched_on": "2026-12-20",
+   "impressions": 117,
+   "source": "export"
+  },
+  "2026-10-22": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_type-assertions-as-are-erased-at-compile-share-7519062932668948480-N037",
+   "fetched_on": "2026-12-20",
+   "impressions": 291,
+   "source": "export"
+  },
+  "2026-10-23": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_sql-injection-parameterized-queries-keep-share-7519401251135188993-6guK",
+   "fetched_on": "2026-12-20",
+   "impressions": 180,
+   "source": "export"
+  },
+  "2026-10-24": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_vs-replaces-every-falsy-value-including-share-7519739945595432960-0JXk",
+   "fetched_on": "2026-12-20",
+   "impressions": 228,
+   "source": "export"
+  },
+  "2026-10-25": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_agent-evals-start-with-20-50-tasks-from-share-7520117986968518656-U1MY",
+   "fetched_on": "2026-12-20",
+   "impressions": 81,
+   "source": "export"
+  },
+  "2026-10-26": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_github-actions-githubtoken-set-least-privilege-share-7520516842495307776-av03",
+   "fetched_on": "2026-12-20",
+   "impressions": 57,
+   "source": "export"
+  },
+  "2026-10-27": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_arrayprototypesort-default-order-compares-share-7520601235465334784-3bC_",
+   "fetched_on": "2026-12-20",
+   "impressions": 352,
+   "source": "export"
+  },
+  "2026-11-06": {
+   "engagements": 2,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_long-context-prompts-documents-first-question-share-7524254956476841984-HN9z",
+   "fetched_on": "2026-12-20",
+   "impressions": 66,
+   "source": "export"
+  },
+  "2026-11-07": {
+   "engagements": 5,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_running-ts-files-in-node-type-stripping-share-7524608745327390720-g5oU",
+   "fetched_on": "2026-12-20",
+   "impressions": 800,
+   "source": "export"
+  },
+  "2026-11-08": {
+   "engagements": 1,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_github-actions-schedule-utc-delays-at-the-share-7524935768214036480-tX-7",
+   "fetched_on": "2026-12-20",
+   "impressions": 57,
+   "source": "export"
+  },
+  "2026-11-21": {
+   "engagements": 3,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_dependabot-group-updates-and-use-cooldown-share-7529862589963563008-_NY4",
+   "fetched_on": "2026-12-20",
+   "impressions": 71,
+   "source": "export"
+  },
+  "2026-11-23": {
+   "engagements": 12,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_sort-mutates-in-place-and-returns-the-same-share-7530412882325348352-Z5uq",
+   "fetched_on": "2026-12-20",
+   "impressions": 3144,
+   "source": "export"
+  },
+  "2026-11-25": {
+   "engagements": 2,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_nouncheckedindexedaccess-index-signatures-share-7531089491566944257-pesk",
+   "fetched_on": "2026-12-20",
+   "impressions": 367,
+   "source": "export"
+  },
+  "2026-11-26": {
+   "engagements": 2,
+   "export_url": "https://www.linkedin.com/posts/ali-ha7an_architecture-decision-records-write-down-share-7531440532536082432-CeQQ",
+   "fetched_on": "2026-12-20",
+   "impressions": 71,
+   "source": "export"
+  }
+ }
 }

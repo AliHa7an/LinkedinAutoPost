@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.parse
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -47,7 +48,7 @@ def from_api(perf: dict, history: list[dict]) -> None:
     today = date.today()
     for h in history:
         urn = h.get("urn")
-        if h.get("status") != "posted" or not urn:
+        if h.get("status") not in (None, "posted") or not urn:
             continue
         age = (today - date.fromisoformat(posted_day(h))).days
         rec = perf["posts"].get(posted_day(h), {})
@@ -80,6 +81,11 @@ def from_exports(perf: dict) -> int:
     except ImportError:
         return 0
     n = 0
+    by_id = {}
+    for h in load_history():
+        m = re.search(r"(\d{15,})", h.get("urn", ""))
+        if m:
+            by_id[m.group(1)] = h.get("slot") or h["date"]
     for f in sorted(EXPORTS.glob("*.xlsx"), key=lambda p: p.stat().st_mtime):
         wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
         for ws in wb.worksheets:
@@ -104,9 +110,14 @@ def from_exports(perf: dict) -> int:
                                     pass
                         if not d:
                             continue
-                        rec = perf["posts"].setdefault(d.isoformat(), {})
+                        # Match the post by its share ID (in the URL) to the day it was published by us
+                        key = d.isoformat()
+                        m = re.search(r"(?:share|activity|ugcPost)[-:](\d{15,})", url)
+                        if m and m.group(1) in by_id:
+                            key = by_id[m.group(1)]
+                        rec = perf["posts"].setdefault(key, {})
                         if rec.get("source") != "api":
-                            rec[metric] = int(val); rec["source"] = "export"; rec["export_url"] = url
+                            rec[metric] = int(str(val).replace(',', '')); rec["source"] = "export"; rec["export_url"] = url
                             rec["fetched_on"] = date.today().isoformat(); n += 1
     return n
 

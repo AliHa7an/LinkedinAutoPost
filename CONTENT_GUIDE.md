@@ -46,7 +46,9 @@ the mechanism. If the topic is "how X works", draw it (`sequence.html` or `flow-
 
 "What works for this audience" (above, from real impressions and engagement) beats any general
 advice here: pick the hook style, angle and layout that perform above median, avoid the patterns of
-the weakest posts. Never repeat a topic because it did well; repeat what made it work.
+the weakest posts. Never repeat a topic because it did well; repeat what made it work. Frame news
+the way the best posts are framed (a concrete, surprising behaviour + the fix in code), and when no
+news fits that, write the evergreen post the numbers favour.
 
 ## Facts
 

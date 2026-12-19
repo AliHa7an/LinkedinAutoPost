@@ -1,2 +1,3 @@
-Drop LinkedIn analytics exports (.xlsx) here: Analytics > Content > Past 365 days > Export.
-The 'Learn from post performance' workflow reads them automatically.
+LinkedIn analytics exports (.xlsx) are read from here but never committed (.gitignore), because
+this repo is public and the export contains audience demographics. Send the file to Claude in chat;
+only the per-post numbers (data/performance.json) and data/LEARNINGS.md are committed.
