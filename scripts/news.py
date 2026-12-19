@@ -70,8 +70,15 @@ def digest(day: str, limit: int = 30) -> list[dict]:
     past = [h.get("topic", "") for h in load_history()]
     past += [__import__("json").loads(p.read_text()).get("topic", "") for p in POSTS_DIR.glob("*/post.json")]
     fresh = [i for i in items if i["title"] and max((similarity(i["title"], t) for t in past), default=0) < 0.35]
+    skip = cfg.get("skip_words", [])
+    fresh = [i for i in fresh if not any(w in (i["title"] + " " + i["url"]).lower() for w in skip)]
     fresh.sort(key=lambda i: i["date"], reverse=True)
-    return fresh[:limit]
+    per, out = {}, []
+    for i in fresh:  # a few per source, so one busy blog can't crowd out the rest
+        if per.get(i["source"], 0) < cfg.get("max_per_source", 4):
+            per[i["source"]] = per.get(i["source"], 0) + 1
+            out.append(i)
+    return out[:limit]
 
 
 if __name__ == "__main__":

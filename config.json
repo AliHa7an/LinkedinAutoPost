@@ -220,6 +220,17 @@
         "source": "Bun",
         "url": "https://bun.sh/rss.xml"
       }
+    ],
+    "max_per_source": 4,
+    "skip_words": [
+      "customer-stories",
+      "customer story",
+      "holiday",
+      "bundle",
+      "year in review",
+      "webinar",
+      "event recap",
+      "hiring"
     ]
   }
 }
