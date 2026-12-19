@@ -1,9 +1,0 @@
-{"date": "2026-12-20", "category": "new-tools", "scope": "broad", "theme": "graphite",
- "topic": "Bun 1.5: built-in bun check, bun lint, bun fmt and bun compile, plus the breaking defaults to check before upgrading",
- "text": "Bun 1.5 can replace your lint, format and type-check scripts with built-in commands.\n\nIt shipped on Dec 18, 2026 with bun check (a port of typescript-go), bun lint (reads your existing ESLint and oxlint configs) and bun fmt (Prettier-compatible). Bun's own numbers on the Effect project: 0.86 s for bun check vs 3.22 s for tsc 7.1, and 0.64 s for bun lint vs 36.9 s for ESLint.\n\nThe move, in package.json:\n\"lint\": \"bun lint\"\n\"format\": \"bun fmt\"\n\nWhere it bites: Bun.serve() and bun build now default to production, and bun test doesn't read vitest.config.ts, so move those options to bunfig.toml. If you already have a script named check, lint or fmt, bun <name> runs your script, not the built-in.\n\nI'd try it on a branch first and diff the lint output against ESLint. Skip it if you rely on ESLint plugins you can't verify yet.\n\nWhich of lint, format or type-check is slowest in your CI today?",
- "hashtags": ["#Bun", "#TypeScript", "#JavaScript", "#WebDevelopment"],
- "news": {"what": "Bun 1.5 adds built-in bun check, bun lint, bun fmt and bun compile, with new production defaults", "date": "2026-12-18", "url": "https://bun.com/blog/bun-v1.5"},
- "status_verified_today": true,
- "image": {"file": "image.html", "visual_type": "news-card", "animated": false, "duration_ms": 0,
-           "alt": "News card: Bun 1.5 built-in check, lint and fmt with Bun's benchmark times and the script swap, signed Ali Hassan, alihexan.com"},
- "sources": ["https://bun.com/blog/bun-v1.5"]}
