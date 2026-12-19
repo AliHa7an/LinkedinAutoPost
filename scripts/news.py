@@ -60,7 +60,7 @@ def fetch(source: str, url: str) -> list[dict]:
     return out
 
 
-def digest(day: str, limit: int = 30) -> list[dict]:
+def digest(day: str, limit: int = 20) -> list[dict]:
     cfg = load_config().get("news", {})
     max_age = cfg.get("max_age_days", 14)
     d = date.fromisoformat(day[:10])
@@ -87,6 +87,6 @@ if __name__ == "__main__":
     print(f"Official announcements, last {load_config().get('news', {}).get('max_age_days', 14)} days "
           f"(newest first; already-covered ones removed):")
     for i in items:
-        print(f"- {i['date']} | {i['source']} | {i['title'][:110]} | {i['url']}")
+        print(f"- {i['date'].isoformat()[5:]} {i['source']}: {i['title'][:90]} | {i['url']}")
     if not items:
         print("- (no feed items found: use WebSearch on the official sites named in the brief)")

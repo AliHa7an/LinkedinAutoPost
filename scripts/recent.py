@@ -33,7 +33,7 @@ for v in recent:
     if age <= 7:  # recent neighbours: full detail for variety rules
         print(f"- {v['date']} | {v['category']} | {v['theme']} | {v['topic']}{tag}")
     else:         # older: topic only, to keep the prompt small
-        print(f"- {v['date']} {v['topic'][:90]}{tag}")
+        print(f"- {v['date'][5:]} {v['topic'][:64]}")
 
 near = {(target - timedelta(days=1)).isoformat(), (target + timedelta(days=1)).isoformat()}
 blocked = sorted({v["category"] for v in items.values() if v["date"] in near})

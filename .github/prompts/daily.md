@@ -20,32 +20,21 @@ them, `data/history.json` or old post folders again.
 - If `posts/<target>/post.json` already exists: run `cd scripts && python validate.py <target>`; if it
   passes, write the summary and stop; otherwise fix it.
 
-## Work in as few turns as possible (each turn costs tokens)
+## Exactly this plan: about 5 turns (every turn re-sends the whole context, so turns are the cost)
 
-Use parallel tool calls: several independent calls in ONE message.
+Put independent tool calls in ONE message. No exploring, no extra reads, no TodoWrite.
 
-1. **Decide** category, topic, theme, layout and visual type from the brief and the recent-posts
-   summary below, before any tool call. The summary lists EVERY earlier post: pick an idea that is
-   not on it in any wording (the validator rejects topics too similar to any earlier post).
-2. **Research, one turn:** all WebSearch calls in parallel (max 3; skip if the digest has a good pick).
-   **Verify, one turn:** all WebFetch calls on official sources in parallel (max 4), plus `Read` of the one design example you'll copy.
-   Every factual claim must come from a page you opened; list those URLs in `sources`. Can't verify
-   it? Drop it or pick another topic. No invented numbers, quotes, stories or experience claims.
-3. **Write, one turn:** `posts/<target>/post.json` AND `posts/<target>/image.html` together.
-4. **Check, one turn:** `cd scripts && python validate.py <target> --new && python render.py <target> --preview /tmp/work`
-5. **Look, one turn:** Read the preview PNG(s) in `/tmp/work` (static: 1, animated: 3 in parallel).
-   Fix anything cut off, overlapping, cramped, misspelled, low-contrast or generic, and any FAILED or
-   STYLE line, with small Edits, then repeat 4-5. At most 2 fix rounds.
-6. Re-read the text once as a senior engineer and as a recruiter: correct, specific, useful, human,
-   no hype, ends with a genuine question.
+1. **Turn 1, verify:** choose the post from the digest and the brief (before any tool call), then in
+   ONE message: WebFetch the official page (max 3 fetches; WebSearch only for an evergreen post, max 2)
+   + `Read` the one `design/examples/*.html` you'll copy.
+2. **Turn 2, write:** `posts/<target>/post.json` AND `posts/<target>/image.html` in ONE message.
+3. **Turn 3, check:** `cd scripts && python check.py <target>` (validates, renders, writes one preview).
+4. **Turn 4, look:** Read `/tmp/work/look.png`. Fix anything cut off, cramped, overlapping, misspelled or
+   generic, and any FAILED line, with Edits in ONE message, then re-run check (max 2 fix rounds).
+5. Stop. The workflow commits and summarises.
 
 ## Do NOT
 
 - `git commit`, `git push`, or run `scripts/post.py` (the workflow does that).
 - Edit anything outside `posts/<target>/`. Print environment variables or look for tokens.
-- Keep temp files in `/tmp/work/`, never in the repo. No TodoWrite, no planning notes.
-
-## Finish
-
-Write a 5-line summary to `/tmp/run-summary.md`: date, category | topic | theme | layout | animated,
-hook line, hashtags, source URLs.
+- Keep temp files in `/tmp/work/`, never in the repo.

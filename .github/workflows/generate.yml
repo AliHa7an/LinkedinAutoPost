@@ -158,9 +158,10 @@ jobs:
           allowed_bots: 'github-actions[bot]'
           prompt: ${{ steps.ctx.outputs.text }}
           claude_args: |
-            --max-turns 30
+            --max-turns 14
             --model ${{ vars.CLAUDE_MODEL || 'sonnet' }}
             --allowedTools "Bash,Read,Write,Edit,WebSearch,WebFetch"
+            --disallowedTools "Task,TodoWrite,NotebookEdit,Glob,Grep,LS,MultiEdit,BashOutput,KillShell,KillBash,ExitPlanMode,SlashCommand,Skill,ListMcpResourcesTool,ReadMcpResourceTool"
 
       - name: Report Claude usage
         if: always() && steps.claude.outputs.execution_file != ''
@@ -216,7 +217,6 @@ jobs:
         run: |
           mkdir -p /tmp/review
           cp -r "posts/${{ steps.when.outputs.date }}" /tmp/review/ 2>/dev/null || true
-          [ -f /tmp/run-summary.md ] && cp /tmp/run-summary.md /tmp/review/ || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -269,7 +269,10 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          if [ -f /tmp/run-summary.md ]; then cat /tmp/run-summary.md >> "$GITHUB_STEP_SUMMARY"; else echo "No summary written." >> "$GITHUB_STEP_SUMMARY"; fi
+          f="posts/${{ steps.when.outputs.date }}/post.json"
+          if [ -n "${{ steps.when.outputs.date }}" ] && [ -f "$f" ]; then
+            python -c "import json,sys;p=json.load(open(sys.argv[1]));i=p['image'];print(f\"**{p['date']}** | {p['category']} | {p.get('theme')} | {i.get('visual_type')} | {'animated' if i.get('animated') else 'still'}\n\n{p['topic']}\n\n> {p['text'].splitlines()[0]}\n\n{' '.join(p['hashtags'])}\n\n\"+'\n'.join('- '+u for u in p.get('sources',[])))" "$f" >> "$GITHUB_STEP_SUMMARY"
+          else echo "Nothing written this run." >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Alert on failure
         if: failure()

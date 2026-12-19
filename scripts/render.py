@@ -12,6 +12,27 @@ from playwright.sync_api import sync_playwright
 
 from common import load_config, load_post, post_dir
 
+# Syntax colours for <pre> code, added at render time (no tokens spent): comments, strings, keywords,
+# numbers, function calls and YAML/JSON keys get the theme's syntax colours from brand.css.
+HIGHLIGHT_JS = r"""
+() => {
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|(?:^|(?<=\s))#[^\n{]*$|--\s[^\n]*$)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(^[ \t-]*[A-Za-z_][\w-]*(?=:(?:\s|$)))|\b(const|let|var|function|return|await|async|if|else|for|of|in|new|import|from|export|default|class|extends|implements|interface|type|enum|throw|try|catch|finally|true|false|null|undefined|this|typeof|instanceof|keyof|satisfies|as|def|yield|with|while|switch|case|break|continue|public|private|readonly|static|void|None|True|False|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|JOIN|ON|AND|OR|NOT)\b|\b(\d[\d_.]*(?:n|ms|px)?)\b|([A-Za-z_$][\w$]*)(?=\()/gm;
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const cls = [null, 'tk-c', 'tk-s', 'tk-p', 'tk-k', 'tk-n', 'tk-f'];
+  for (const pre of document.querySelectorAll('pre')) {
+    if (pre.children.length || pre.dataset.plain !== undefined) continue;
+    const src = pre.textContent; let out = '', last = 0;
+    for (const m of src.matchAll(re)) {
+      const g = m.findIndex((v, i) => i > 0 && v !== undefined);
+      if (g < 1 || !m[0]) continue;
+      out += esc(src.slice(last, m.index)) + '<span class="' + cls[g] + '">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    pre.innerHTML = out + esc(src.slice(last));
+  }
+}
+"""
+
 # Pause every CSS/Web animation and SVG SMIL clock, then jump all of them to time t (ms).
 SEEK_JS = """
 (t) => {
@@ -96,6 +117,7 @@ def render(day: str) -> str:
         page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1 if animated else 2)
         page.goto(html.as_uri(), wait_until="networkidle")
         page.evaluate("document.fonts.ready")
+        page.evaluate(HIGHLIGHT_JS)
         page.wait_for_timeout(400)
 
         if not animated:
