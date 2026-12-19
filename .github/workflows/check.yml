@@ -26,6 +26,7 @@ jobs:
           status=0
           for d in ../posts/*/; do
             day=$(basename "$d")
+            [[ "$day" =~ ^[0-9] ]] || continue                 # skip posts/_retired etc.
             [[ "$day" < "$TODAY" ]] && continue
             grep -q "\"$day\"" ../data/history.json && continue   # already published (date or slot)
             python validate.py "$day" || status=1

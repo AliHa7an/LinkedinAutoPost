@@ -90,7 +90,21 @@ def style_warnings(post: dict, rules: dict) -> list[str]:
     return warns
 
 
-def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None = None) -> list[str]:
+_STOP = set("the a an and or of to in for with on is are your you it its by vs from that this what why how when "
+             "not no be as at use using into than then one two".split())
+
+
+def topic_words(t: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9_.()]+", t.lower()) if len(w) > 3 and w not in _STOP}
+
+
+def similarity(a: str, b: str) -> float:
+    A, B = topic_words(a), topic_words(b)
+    return len(A & B) / len(A | B) if A and B else 0.0
+
+
+def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None = None, new: bool = False) -> list[str]:
+    """new=True when the post was just written: adds variety rules that only make sense at writing time."""
     """Return a list of problems. Empty list = safe to publish."""
     cfg = cfg or load_config()
     rules = cfg["rules"]
@@ -236,6 +250,36 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
                                "theme": p.get("theme", ""), "pending": True})
             except Exception:
                 continue
+    # Same idea, reworded, is still a repeat: compare meaning (topic keywords) with EVERY post ever
+    # published, and (for a new post) with every post already waiting in the queue.
+    dup_pool = [h for h in others if new or not h.get("pending")]
+    for h in dup_pool:
+        if published_folder(h) == day or (h.get("pending") and h.get("slot") == day):
+            continue
+        sim = similarity(post["topic"], h.get("topic", ""))
+        if sim >= rules.get("topic_similarity_max", 0.35):
+            errors.append(f"too similar to an earlier post ({h['date']}: \"{h.get('topic', '')[:70]}\"); pick a new idea")
+
+    if new:
+        neighbours = sorted((h for h in others if abs((d - date.fromisoformat(h["date"])).days) <= 7
+                             and published_folder(h) != day), key=lambda h: h["date"])
+        before = [h for h in neighbours if h["date"] <= day[:10]]
+        last = before[-6:]
+        def _p(h):  # full post for prepared posts (history entries don't keep text/visuals)
+            f = POSTS_DIR / published_folder(h) / "post.json"
+            try:
+                return json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+        lastp = [_p(h) for h in last]
+        if "rule of thumb" in text.lower() and any("rule of thumb" in p.get("text", "").lower() for p in lastp):
+            errors.append("\"rule of thumb\" was used in a recent post; phrase Ali's judgment differently")
+        vt_new = img.get("visual_type")
+        if vt_new and [p.get("image", {}).get("visual_type") for p in lastp[-2:]].count(vt_new) >= 1:
+            errors.append(f"visual_type '{vt_new}' was used in one of the last 2 posts; pick another layout")
+        if len(lastp) >= 3 and not img.get("animated") and not any(p.get("image", {}).get("animated") for p in lastp[-3:]):
+            errors.append("the last 3 posts were static images: make this one animated (any layout can animate)")
+
     for h in others:
         if published_folder(h) == day or (h.get("pending") and h.get("slot") == day):
             continue

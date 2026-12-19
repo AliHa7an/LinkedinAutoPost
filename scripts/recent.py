@@ -26,9 +26,14 @@ for folder in sorted(POSTS_DIR.iterdir()):  # also include prepared, not yet pub
 window = rules["topic_repeat_days"]
 recent = sorted((v for v in items.values()
                  if -3 <= (target - date.fromisoformat(v["date"])).days <= window), key=lambda v: v["date"])
-print(f"Posts in the last {window} days (don't repeat topics; themes blocked for {rules['theme_repeat_days']} days):")
+print("Every earlier post (never repeat these ideas, in any wording):")
 for v in recent:
-    print(f"- {v['date']} | {v['category']} | theme: {v['theme']} | {v['topic']}{' (pending)' if v.get('pending') else ''}")
+    age = abs((target - date.fromisoformat(v["date"])).days)
+    tag = " (queued)" if v.get("pending") else ""
+    if age <= 7:  # recent neighbours: full detail for variety rules
+        print(f"- {v['date']} | {v['category']} | {v['theme']} | {v['topic']}{tag}")
+    else:         # older: topic only, to keep the prompt small
+        print(f"- {v['date']} {v['topic'][:90]}{tag}")
 
 near = {(target - timedelta(days=1)).isoformat(), (target + timedelta(days=1)).isoformat()}
 blocked = sorted({v["category"] for v in items.values() if v["date"] in near})

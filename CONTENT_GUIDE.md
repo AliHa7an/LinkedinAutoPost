@@ -27,6 +27,9 @@ the most reach: an everyday problem, a surprising verifiable fact, a one-line fi
 distributed-systems trade-offs, AI/LLM internals, a real public postmortem, a scaling decision),
 explained simply: one core idea, a clear diagram, jargon explained in a line.
 
+**Never repeat an idea.** The recent-posts summary lists every earlier post; the validator rejects a
+topic whose key words overlap too much with any of them, however it's reworded.
+
 **Scope:** `"broad"` = a problem most full-stack devs, tech leads or hiring managers meet. `"niche"` = one
 flag, option or minor feature; max one per 7 days (enforced), and it must open with the broad problem
 it solves ("Two deploys at once can break production"), never the feature name.
@@ -40,6 +43,9 @@ Generic tips sound like AI. Every post needs at least one **real anchor**, verif
 - an exact, real behaviour shown in code or output (a real error message, a real API result).
 Then add **one line of Ali's judgment**: when he'd use it, when he wouldn't, or the trade-off he'd
 weigh. That opinion is what makes the post feel written by a senior engineer, not summarised.
+**Vary how it's said.** Never a fixed formula: "rule of thumb" is blocked if a recent post used it.
+Write it the way the point needs, e.g. "I'd only reach for this when…", "Where it bites: …",
+"Skip it if…", "The trade-off I'd weigh: …", "Worth it for X, overkill for Y", or a plain sentence.
 Prefer concrete nouns (real tools, real error text, real numbers) over adjectives. No textbook intros.
 
 ## LinkedIn rules
@@ -106,7 +112,9 @@ can't match either of the previous or next 2 posts (enforced).
 | `terminal` | dark editor, green, mono | code tips |
 ★ = Ali's favourites, about half of all posts.
 
-**Layouts: vary them.** Don't default to two boxes every day.
+**Layouts: vary them** (enforced for new posts): the `visual_type` can't match either of the last 2
+posts, and after 3 static posts the next one must be animated. Code tips don't have to be
+before/after panels: try `insight`, `bento`, `timeline` or an animated reveal.
 
 | Example file | Layout | Use for | `visual_type` |
 |---|---|---|---|

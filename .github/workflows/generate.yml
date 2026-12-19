@@ -205,7 +205,7 @@ jobs:
         if: steps.when.outputs.write == 'true' && steps.tok.outputs.ok == 'true'
         run: |
           cd scripts
-          python validate.py "${{ steps.when.outputs.date }}"
+          python validate.py "${{ steps.when.outputs.date }}" --new
           python render.py "${{ steps.when.outputs.date }}" --preview /tmp/review
 
       - name: Keep a copy for review (7 days)

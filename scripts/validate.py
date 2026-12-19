@@ -1,6 +1,6 @@
 """Check a post against the safety/quality rules.
 
-Usage: python scripts/validate.py 2026-09-28   (exit code 1 if anything fails)
+Usage: python scripts/validate.py 2026-09-28 [--new]   (exit 1 on failure; --new = also variety rules for a just-written post)
 """
 import sys
 
@@ -8,7 +8,7 @@ from common import build_commentary, load_config, load_post, style_warnings, val
 
 if __name__ == "__main__":
     day = sys.argv[1]
-    problems = validate_post(day)
+    problems = validate_post(day, new="--new" in sys.argv)
     if problems:
         print(f"FAILED posts/{day}:")
         for p in problems:

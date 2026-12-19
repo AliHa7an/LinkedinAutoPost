@@ -35,7 +35,7 @@
     "hashtags_min": 3,
     "hashtags_max": 5,
     "max_emojis": 5,
-    "topic_repeat_days": 45,
+    "topic_repeat_days": 3650,
     "theme_repeat_days": 2,
     "categories": [
       "ai-agents",
@@ -149,6 +149,7 @@
       "classic",
       "classic-dark",
       "sky"
-    ]
+    ],
+    "topic_similarity_max": 0.35
   }
 }
