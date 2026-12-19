@@ -39,14 +39,15 @@ No estimates, no "most teams…", don't strengthen the source's wording, code mu
 ## Text
 
 Hook ≤140 chars (surprising verified fact, sharp opinion, common mistake) → short body (1–2 sentence
-paragraphs, a 3–5 point list or a short code block) → Ali's judgment → a specific question that
-invites real experience (never "Thoughts?"). 600–1,100 chars, ≤9 paragraphs, code ≤8 lines; the
+paragraphs, a 3–5 point list or a short code block) → Ali's judgment → **the last paragraph is a
+specific question** (6+ words) that invites real experience (never "Thoughts?"). Hashtags go ONLY in
+the `hashtags` list (they're appended automatically), never in `text`. 600–1,100 chars, ≤9 paragraphs, code ≤8 lines; the
 image carries the detail. No links in text, no engagement bait. 3–5 hashtags, one broad + focused
 (`#AI #LLM #SoftwareEngineering`, `#TypeScript #NodeJS #WebDevelopment`, `#CyberSecurity #DevOps`).
 
 ## Image
 
-Copy the closest `design/examples/<file>.html`, change content and theme: `"theme": "<name>"` and
+Copy the closest `design/examples/<file>.html` (keep its `<link href="../../design/brand.css">`), change content and theme: `"theme": "<name>"` and
 `<body class="t-<name>">` (+ ` gif` when animated). Theme ≠ the 2 posts either side (enforced).
 
 Themes: `classic` ★ warm white/LinkedIn blue · `classic-dark` ★ near-black/soft blue · `sky` ★ light
