@@ -152,7 +152,9 @@ def write_previews(image_path: str, out_dir: str) -> list[str]:
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     img = Image.open(image_path)
     n = getattr(img, "n_frames", 1)
-    picks = sorted({0, n // 2, n - 1}) if n > 1 else [0]
+    # Start, middle, and the fully revealed state (~85% of the loop, before the reset), so a
+    # reviewer always sees every element at full strength.
+    picks = sorted({0, n // 2, min(n - 1, round(n * 0.85))}) if n > 1 else [0]
     paths = []
     for i in picks:
         img.seek(i)
