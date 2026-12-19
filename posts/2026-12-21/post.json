@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-21", "category": "javascript", "scope": "broad", "theme": "classic",
+  "topic": "Object.groupBy replaces the reduce grouping boilerplate (Baseline 2024)",
+  "text": "Still writing reduce() just to group an array by a field? You can drop that boilerplate.\n\nObject.groupBy(items, fn) has been available across browsers since March 2024 (MDN).\n\nconst byType = Object.groupBy(inventory, i => i.type);\n// { fruit: [...], meat: [...], vegetables: [...] }\n\nTwo details worth knowing:\n• The result has a null prototype, so a group named \"toString\" can't collide with Object.prototype.\n• Keys are coerced to strings. If you need arbitrary keys (objects, numbers), use Map.groupBy.\n\nMy rule of thumb: if the reduce callback only pushes into buckets, replace it. If it computes totals per group, keep reduce.\n\nWhat's the last reduce() in your codebase you'd happily delete?",
+  "hashtags": ["#JavaScript", "#WebDevelopment", "#CleanCode", "#SoftwareEngineering"],
+  "image": {"file": "image.html", "visual_type": "code-comparison", "animated": false,
+            "alt": "Before and after code: reduce grouping versus Object.groupBy, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy"]
+}

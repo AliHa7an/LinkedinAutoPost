@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-classic">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">JavaScript</div></header>
+  <div><h1>Group an array without <em>reduce</em></h1><p class="sub">Available across browsers since March 2024.</p></div>
+  <main>
+    <div class="panel bad"><div class="label bad">✗ Before</div>
+<pre>items.reduce((acc, i) =&gt; {
+  (acc[i.type] ??= []).push(i);
+  return acc;
+}, {});</pre></div>
+    <div class="panel good"><div class="label good">✓ After</div>
+<pre>Object.groupBy(
+  items, i =&gt; i.type
+);
+// arbitrary keys: Map.groupBy</pre></div>
+  </main>
+  <p class="takeaway">Result has a null prototype, so keys can't collide with Object.prototype.</p>
+  <footer><b>alihexan.com</b><span>Source: MDN</span></footer>
+</body></html>
