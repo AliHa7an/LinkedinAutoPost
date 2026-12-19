@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-23", "category": "javascript", "scope": "broad", "theme": "sky",
+  "topic": "Set methods union, intersection and difference replace filter-and-has loops for comparing two lists of IDs",
+  "text": "Comparing two lists of IDs with filter and includes is quietly O(n × m).\n\nJavaScript Sets now have built-in math: union, intersection, difference, symmetricDifference, isSubsetOf, isSupersetOf and isDisjointFrom. MDN lists them as available across browsers since June 2024.\n\nconst odds = new Set([1, 3, 5, 7, 9]);\nconst squares = new Set([1, 4, 9]);\nodds.intersection(squares); // Set(2) { 1, 9 }\n\nThe first four return a new Set and leave both inputs untouched. The last three return a boolean. The argument can be any set-like object, so a Map works too.\n\nWhere I'd use it: permission diffs, removed vs added IDs, tag overlap. Where I'd wait: if you must support older runtimes, check your targets first.\n\nWhat's the messiest list comparison you've replaced with a Set?",
+  "hashtags": ["#JavaScript", "#WebDevelopment", "#SoftwareEngineering", "#NodeJS"],
+  "image": {"file": "image.html", "visual_type": "comparison-table", "animated": true, "duration_ms": 4000,
+            "alt": "Table of JavaScript Set methods and what each returns, signed Ali Hassan, alihexan.com"},
+  "sources": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/intersection", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"]
+}
