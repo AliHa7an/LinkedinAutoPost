@@ -23,9 +23,19 @@ thumb: …"). The validator blocks common experience phrasings.
 **Model post:** "Deep copy or lossy copy?" (structuredClone vs JSON.parse(JSON.stringify())) got by far
 the most reach: an everyday problem, a surprising verifiable fact, a one-line fix, instantly readable.
 
-**Mix:** 4–5 everyday quick wins a week, plus 1–2 **deep dives** (how something works under the hood,
-distributed-systems trade-offs, AI/LLM internals, a real public postmortem, a scaling decision),
-explained simply: one core idea, a clear diagram, jargon explained in a line.
+**Default: what's new, made useful.** Most days the post covers something announced in the last
+14 days, verified on the official page: a new model (what it's better at, context, pricing, limits,
+how to call it), a framework or runtime release (the 1–2 changes that matter and how to adopt them),
+a platform or API change, a security fix, a deprecation with a deadline. News alone is not value:
+every news post answers **"what does this change for me, and what should I do?"** with a concrete
+example (a code snippet, a migration step, a before/after, a cost comparison). No hype, no
+"game-changer", no rumours or leaks; only what the official source says, with its date.
+Fill `"news": {"what", "date", "url"}` (validator: date within 14 days, url in sources).
+
+**Evergreen fallback:** when there's genuinely nothing new worth a post, write an everyday quick win
+(model: the "Deep copy or lossy copy?" post) or a deep dive explained simply, and say why in
+`"evergreen_reason"`. Aim for at least 1 deep dive a week, ideally on a news item ("how the new X
+actually works").
 
 **Never repeat an idea.** The recent-posts summary lists every earlier post; the validator rejects a
 topic whose key words overlap too much with any of them, however it's reworded.
@@ -118,6 +128,7 @@ before/after panels: try `insight`, `bento`, `timeline` or an animated reveal.
 
 | Example file | Layout | Use for | `visual_type` |
 |---|---|---|---|
+| `news.html` | NEW badge + date, 3 key-fact tiles, before/after or code | new models, releases, API changes | `news-card` |
 | `code-comparison.html` | before/after panels | code gotchas | `code-comparison` |
 | `comparison-table.html` | table | X vs Y, settings | `comparison-table` |
 | `flow-diagram.html` | SVG boxes + arrows | architecture | `flow-diagram` |
@@ -129,7 +140,8 @@ before/after panels: try `insight`, `bento`, `timeline` or an animated reveal.
 | `insight.html` | one strong statement | principles, opinions | `concept-card` |
 
 Rules: structure `header.author` (AH, name, title, one tag) → `h1` (6–10 words, key phrase in `<em>`)
-→ optional `.sub` → `main` → optional `.takeaway` → `footer` (`alihexan.com` + source name). Use only
+(news: `.newsbar` with NEW + source + official date above the `h1`; `.tiles` for 2–3 key facts
+such as context window, price, version; any other layout can follow) → optional `.sub` → `main` → optional `.takeaway` → `footer` (`alihexan.com` + source name). Use only
 kit classes and variables; no custom colours, gradients, glows, neon or emoji art (rejected). Phone
 readable: ≤40 words, code ≤8 lines, 3–4 diagram boxes.
 

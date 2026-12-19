@@ -14,10 +14,11 @@ One professional post (text + image) per day on Ali Hassan's personal LinkedIn p
 
 Everything runs on GitHub: no computer needs to be on and nothing waits for approval.
 
-Prepared posts form a **queue** (`scripts/postqueue.py`): each day the **oldest unpublished post** is
-published (so a missed day, e.g. an expired token, never wastes a finished post), and Claude only writes
-a new post when fewer than `days_ahead + 1` (3) posts are waiting. Job posts and "verified today" news
-are dropped from the queue once their date passes. Every run checks the LinkedIn token first: if it
+**Fresh first** (`scripts/postqueue.py`): each morning Claude writes **today's** post, by default about
+something announced in the last 14 days (`scripts/news.py` reads official feeds listed in
+`config.json > news.feeds`; edit that list freely). Older unpublished posts are a **fallback pool**: if
+today's post is missing at 3 PM, the oldest of them is published instead, so a day is never lost.
+Job posts and news are never used as fallbacks once their date passes. Every run checks the LinkedIn token first: if it
 is expired, nothing is written or published and one "token expired" issue stays open until it's renewed.
 
 GitHub's scheduler can start runs hours late, so both workflows try many times a day:

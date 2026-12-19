@@ -260,6 +260,27 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
         if sim >= rules.get("topic_similarity_max", 0.35):
             errors.append(f"too similar to an earlier post ({h['date']}: \"{h.get('topic', '')[:70]}\"); pick a new idea")
 
+    news = post.get("news")
+    if news is not None:
+        nd = None
+        try:
+            nd = date.fromisoformat(str(news.get("date", ""))[:10])
+        except ValueError:
+            errors.append("news.date must be YYYY-MM-DD (the official announcement's date)")
+        max_age = cfg.get("news", {}).get("max_age_days", 14)
+        if nd and not (d - timedelta(days=max_age) <= nd <= d):
+            errors.append(f"news.date {nd} is not within {max_age} days before the post date: not news any more")
+        if not news.get("what"):
+            errors.append("news.what: name what was announced")
+        if news.get("url") not in post.get("sources", []):
+            errors.append("news.url (the official announcement) must also be in sources")
+        if post.get("status_verified_today") is not True:
+            errors.append("news posts must be verified on the official page today: set \"status_verified_today\": true")
+
+    if new and news is None and not str(post.get("evergreen_reason", "")).strip():
+        errors.append("default is a news post (fill \"news\"); if nothing new is worth posting, "
+                      "say why in \"evergreen_reason\"")
+
     if new:
         neighbours = sorted((h for h in others if abs((d - date.fromisoformat(h["date"])).days) <= 7
                              and published_folder(h) != day), key=lambda h: h["date"])

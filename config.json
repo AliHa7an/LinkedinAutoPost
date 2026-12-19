@@ -7,8 +7,7 @@
   "schedule": {
     "timezone": "Asia/Karachi",
     "post_time_utc": "10:00",
-    "note": "10:00 UTC = 3:00 PM PKT. Posts are prepared up to days_ahead days in advance; each is published on its own date.",
-    "days_ahead": 2
+    "note": "10:00 UTC = 3:00 PM PKT. Each day's post is written fresh that morning (so it can cover current news); older unpublished posts are a fallback pool used only if that fails."
   },
   "linkedin": {
     "api_version": "202607",
@@ -120,6 +119,7 @@
       "drop a fire"
     ],
     "visual_types": [
+      "news-card",
       "animated-flow",
       "flow-diagram",
       "code-comparison",
@@ -151,5 +151,75 @@
       "sky"
     ],
     "topic_similarity_max": 0.35
+  },
+  "news": {
+    "max_age_days": 14,
+    "note": "Official feeds only. A feed that fails is skipped. Add or remove freely.",
+    "feeds": [
+      {
+        "source": "OpenAI",
+        "url": "https://openai.com/news/rss.xml"
+      },
+      {
+        "source": "Google AI",
+        "url": "https://blog.google/technology/ai/rss/"
+      },
+      {
+        "source": "Google DeepMind",
+        "url": "https://deepmind.google/blog/rss.xml"
+      },
+      {
+        "source": "Hugging Face",
+        "url": "https://huggingface.co/blog/feed.xml"
+      },
+      {
+        "source": "GitHub Changelog",
+        "url": "https://github.blog/changelog/feed/"
+      },
+      {
+        "source": "GitHub Blog",
+        "url": "https://github.blog/feed/"
+      },
+      {
+        "source": "Next.js",
+        "url": "https://nextjs.org/feed.xml"
+      },
+      {
+        "source": "React",
+        "url": "https://react.dev/rss.xml"
+      },
+      {
+        "source": "Node.js",
+        "url": "https://nodejs.org/en/feed/blog.xml"
+      },
+      {
+        "source": "TypeScript",
+        "url": "https://devblogs.microsoft.com/typescript/feed/"
+      },
+      {
+        "source": "Vercel",
+        "url": "https://vercel.com/atom"
+      },
+      {
+        "source": "Supabase",
+        "url": "https://supabase.com/rss.xml"
+      },
+      {
+        "source": "Cloudflare",
+        "url": "https://blog.cloudflare.com/rss/"
+      },
+      {
+        "source": "Chrome for Developers",
+        "url": "https://developer.chrome.com/static/blog/feed.xml"
+      },
+      {
+        "source": "AWS News",
+        "url": "https://aws.amazon.com/blogs/aws/feed/"
+      },
+      {
+        "source": "Bun",
+        "url": "https://bun.sh/rss.xml"
+      }
+    ]
   }
 }

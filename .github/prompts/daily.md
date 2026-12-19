@@ -7,9 +7,14 @@ Create exactly ONE LinkedIn post (text + image) for the **target date** at the e
 The brief (CONTENT_GUIDE.md) and a summary of recent posts are already included below: don't open
 them, `data/history.json` or old post folders again.
 
-- The target date can be up to 2 days ahead; the post publishes on that date at 3 PM PKT. Avoid
-  "today", "this week", "yesterday", "just released". Job posts and news needing
-  `status_verified_today` only when the target date is today.
+- The target date is today: the post publishes at 3 PM PKT. **Default: a news post** about something
+  announced in the last 14 days (the "What's new" digest below lists official announcements, newest
+  first, already-covered ones removed). Pick the one that matters most to full-stack and AI engineers:
+  new models (capabilities, pricing, context, limits), framework and runtime releases, platform and
+  API changes, security fixes, deprecations. Open the official page and verify every detail. Set
+  `"news": {"what": "...", "date": "YYYY-MM-DD", "url": "<official page>"}` and
+  `"status_verified_today": true`. Only if nothing new is worth a post, write an evergreen practical
+  post and give the reason in `"evergreen_reason"`.
 - A target like `2026-09-28-extra` means folder `posts/2026-09-28-extra/`, `date` = `2026-09-28`, and
   topic, category and theme must differ from that day's other post.
 - If `posts/<target>/post.json` already exists: run `cd scripts && python validate.py <target>`; if it
@@ -22,8 +27,8 @@ Use parallel tool calls: several independent calls in ONE message.
 1. **Decide** category, topic, theme, layout and visual type from the brief and the recent-posts
    summary below, before any tool call. The summary lists EVERY earlier post: pick an idea that is
    not on it in any wording (the validator rejects topics too similar to any earlier post).
-2. **Research, one turn:** all WebSearch calls in parallel (max 3). **Verify, one turn:** all WebFetch
-   calls on official sources in parallel (max 3), plus `Read` of the one design example you'll copy.
+2. **Research, one turn:** all WebSearch calls in parallel (max 3; skip if the digest has a good pick).
+   **Verify, one turn:** all WebFetch calls on official sources in parallel (max 4), plus `Read` of the one design example you'll copy.
    Every factual claim must come from a page you opened; list those URLs in `sources`. Can't verify
    it? Drop it or pick another topic. No invented numbers, quotes, stories or experience claims.
 3. **Write, one turn:** `posts/<target>/post.json` AND `posts/<target>/image.html` together.

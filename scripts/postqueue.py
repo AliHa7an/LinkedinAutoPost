@@ -1,20 +1,19 @@
 """Post queue helpers.
 
-Prepared posts are a queue: each day the OLDEST unpublished post is published (so a missed day,
-e.g. an expired token, never wastes a finished post), and Claude only writes a new one when fewer
-than (days_ahead + 1) posts are waiting.
+Fresh first: each morning Claude writes TODAY's post (posts/<today>/), so it can cover current news,
+and that is what publishes at 3 PM. Older unpublished posts form a fallback pool: if today's post
+is missing (generation failed), the OLDEST waiting one is published instead, so a day is never lost.
 
   python postqueue.py pick [today]       -> folder to publish today (empty if none)
-  python postqueue.py next-date [today]  -> date for the next post to write (empty if the queue is full)
+  python postqueue.py next-date [today]  -> today, if today's post still needs writing (else empty)
   python postqueue.py status [today]     -> human summary
 """
 from __future__ import annotations
 
 import json
 import sys
-from datetime import date, timedelta
 
-from common import POSTS_DIR, load_config, load_history, published_folder, today_pkt
+from common import POSTS_DIR, load_history, published_folder, today_pkt
 
 
 def consumed(history: list[dict]) -> set[str]:
@@ -43,23 +42,22 @@ def waiting(today: str, history: list[dict] | None = None) -> list[str]:
 
 
 def pick(today: str) -> str:
-    """Oldest waiting post whose date has come (future-dated posts wait for their day)."""
-    for slot in waiting(today):
-        if slot <= today:
+    """Today's fresh post if it's ready, otherwise the oldest post in the fallback pool."""
+    q = waiting(today)
+    if today in q:
+        return today
+    for slot in q:
+        if slot < today:
             return slot
     return ""
 
 
 def next_date(today: str) -> str:
-    ahead = load_config()["schedule"].get("days_ahead", 2)
-    q = waiting(today)
-    if len(q) >= ahead + 1:
+    """Write today's post unless it exists or today's slot has already been published."""
+    done = any((h.get("slot") or h.get("date")) == today for h in load_history())
+    if done or (POSTS_DIR / today / "post.json").exists():
         return ""
-    existing = sorted(f.parent.name for f in POSTS_DIR.glob("*/post.json") if len(f.parent.name) == 10)
-    d = date.fromisoformat(today)
-    if existing:
-        d = max(d, date.fromisoformat(existing[-1]) + timedelta(days=1))
-    return d.isoformat()
+    return today
 
 
 if __name__ == "__main__":
@@ -71,6 +69,6 @@ if __name__ == "__main__":
         print(next_date(today))
     else:
         q = waiting(today)
-        print(f"{len(q)} posts waiting (oldest first): {', '.join(q) or 'none'}")
+        print(f"{len(q)} posts in the fallback pool (oldest first): {', '.join(q) or 'none'}")
         print(f"publish today: {pick(today) or 'nothing ready'}")
-        print(f"next post to write: {next_date(today) or 'none needed (queue full)'}")
+        print(f"next post to write: {next_date(today) or 'none (written or already published)'}")

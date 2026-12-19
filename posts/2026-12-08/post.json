@@ -1,9 +1,24 @@
 {
-  "date": "2026-12-20", "category": "security", "scope": "broad", "theme": "swiss",
+  "date": "2026-12-08",
+  "category": "security",
+  "scope": "broad",
+  "theme": "swiss",
   "topic": "Session cookie flags: HttpOnly, Secure, SameSite and the __Host- prefix",
   "text": "Your session cookie is a password for the next hour. One XSS bug and a bare Set-Cookie header hands it over.\n\nThe header I'd start from:\n\nSet-Cookie: __Host-sid=abc123; Secure; HttpOnly; SameSite=Lax; Path=/\n\nWhat each part does (MDN, OWASP):\n• HttpOnly: JavaScript can't read it, which mitigates cookie theft via XSS\n• Secure: only sent over HTTPS, so a man-in-the-middle can't read it easily\n• SameSite: limits cross-site sending. Set it explicitly, because MDN says only \"some browsers\" default to Lax\n• __Host-: browser rejects it unless Secure, no Domain, Path=/. That blocks a sibling subdomain from overwriting it\n\nMy take: flags are defense in depth. HttpOnly doesn't stop an attacker's script from making requests as the user, and SameSite doesn't replace CSRF tokens.\n\nWhich of these four is missing from your production login cookie right now?",
-  "hashtags": ["#CyberSecurity", "#WebSecurity", "#NodeJS", "#WebDevelopment"],
-  "image": {"file": "image.html", "visual_type": "checklist", "animated": false,
-            "alt": "Four cards: HttpOnly, Secure, SameSite, __Host- prefix for session cookies, signed Ali Hassan, alihexan.com"},
-  "sources": ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies", "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"]
+  "hashtags": [
+    "#CyberSecurity",
+    "#WebSecurity",
+    "#NodeJS",
+    "#WebDevelopment"
+  ],
+  "image": {
+    "file": "image.html",
+    "visual_type": "checklist",
+    "animated": false,
+    "alt": "Four cards: HttpOnly, Secure, SameSite, __Host- prefix for session cookies, signed Ali Hassan, alihexan.com"
+  },
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+  ]
 }

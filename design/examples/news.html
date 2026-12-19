@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"></head>
+<body class="t-classic">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">React</div></header>
+  <div>
+    <div class="newsbar"><span class="new">New</span><span>react.dev · Dec 5, 2024</span></div>
+    <h1>React 19 is stable: <em>ref is just a prop</em></h1>
+  </div>
+  <main>
+    <div class="tiles">
+      <div><b>19</b><span>stable release</span></div>
+      <div><b>ref</b><span>passed like any other prop</span></div>
+      <div><b>Actions</b><span>async transitions with pending state</span></div>
+    </div>
+    <div class="panel bad"><div class="label bad">✗ Before</div><pre>const Input = forwardRef((props, ref) =&gt; &lt;input ref={ref} /&gt;);</pre></div>
+    <div class="panel good"><div class="label good">✓ React 19</div><pre>function Input({ ref }) { return &lt;input ref={ref} /&gt;; }</pre></div>
+    <div class="takeaway">What changes for you: new components can drop forwardRef.</div>
+  </main>
+  <footer><b>alihexan.com</b><span>Source: react.dev blog</span></footer>
+</body></html>

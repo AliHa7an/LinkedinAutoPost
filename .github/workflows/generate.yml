@@ -59,8 +59,8 @@ jobs:
           IN_NOTE: ${{ inputs.note }}
           AT: ${{ inputs.publish_at }}
         run: |
-          # Prepared posts form a queue: the oldest unpublished one is published each day, and Claude
-          # only writes a new post when fewer than days_ahead+1 posts are waiting (see scripts/postqueue.py).
+          # Fresh first: Claude writes TODAY's post each morning (current news). If that fails, the
+          # publisher falls back to the oldest unpublished older post (see scripts/postqueue.py).
           TODAY=$(TZ=Asia/Karachi date +%F); HM=$(TZ=Asia/Karachi date +%H%M)
           NOW=$(TZ=Asia/Karachi date '+%Y-%m-%d %H:%M')
           DATE="$IN_DATE"; NOTE="$IN_NOTE"
@@ -136,6 +136,9 @@ jobs:
             echo "Target date: $DATE"
             echo "Current time: $NOW (Asia/Karachi)"
             echo "Extra note for this run: $NOTE"
+            echo
+            echo "## What's new (scripts/news.py, official feeds)"
+            (cd scripts && timeout 90 python news.py "${DATE:0:10}") || echo "(news digest unavailable: use WebSearch)"
             echo
             echo "## Recent posts (scripts/recent.py)"
             (cd scripts && python recent.py "${DATE:0:10}")

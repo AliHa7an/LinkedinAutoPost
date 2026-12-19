@@ -101,6 +101,11 @@ def render(day: str) -> str:
         if not animated:
             problems = check_layout(page)
             if problems:
+                # Content a little too tall for the v2 type scale: retry once with the compact scale.
+                page.evaluate("document.body.classList.add('compact')")
+                page.wait_for_timeout(200)
+                problems = check_layout(page)
+            if problems:
                 browser.close()
                 raise LayoutError("image layout problems:\n  - " + "\n  - ".join(problems))
             out = folder / "image.png"

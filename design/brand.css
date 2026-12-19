@@ -192,3 +192,64 @@ body.gif .hero-num b { font-size: 160px; }
 .insight { border-left: 10px solid var(--accent); padding: 10px 0 10px 36px; }
 .insight b { display: block; font-family: var(--display); font-size: 68px; line-height: 1.1; font-weight: var(--title-weight); }
 .insight span { display: block; font-size: 32px; color: var(--muted); margin-top: 18px; }
+
+/* ---------- v2 polish: feed-legible type, fuller layouts, brand signature ----------
+   LinkedIn shows a 1080px image at ~360-550px wide, so static posts use larger content type,
+   and grid layouts stretch to fill the canvas instead of floating in empty space. */
+body { position: relative; }
+body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--accent); }
+body.gif::before { height: 8px; }
+body:not(.gif) .avatar { width: 72px; height: 72px; font-size: 26px; }
+body:not(.gif) .who b { font-size: 28px; } body:not(.gif) .who span { font-size: 22px; }
+body:not(.gif) .tag { font-size: 20px; }
+body:not(.gif) h1 { font-size: 76px; } body:not(.gif).t-terminal h1 { font-size: 64px; }
+body:not(.gif) .sub { font-size: 32px; }
+body:not(.gif) .label { font-size: 21px; }
+body:not(.gif) pre { font-size: 27px; }
+body:not(.gif) table { font-size: 30px; }
+body:not(.gif) th { font-size: 21px; }
+body:not(.gif) th, body:not(.gif) td { padding: 18px 18px; }
+body:not(.gif) .takeaway { font-size: 32px; }
+body:not(.gif) .nlabel { font-size: 26px; } body:not(.gif) .nsub, body:not(.gif) .nsmall { font-size: 20px; }
+/* bento: cards fill the space; key label on top, title + line anchored at the bottom */
+.bento { grid-auto-rows: 1fr; }
+main:has(> .bento:only-child) { justify-content: stretch; }
+main > .bento:only-child { flex: 1; max-height: 860px; }
+.bento > div h3 { margin-top: auto; }
+body:not(.gif) .bento h3 { font-size: 40px; } body:not(.gif) .bento p { font-size: 28px; }
+body:not(.gif) .bento .k { font-size: 21px; }
+body:not(.gif) .bento > div { padding: 30px 32px; }
+/* timeline: bigger steps */
+body:not(.gif) .timeline h3 { font-size: 42px; } body:not(.gif) .timeline p { font-size: 29px; }
+body:not(.gif) .timeline > div { padding-bottom: 46px; }
+
+/* ---------- News layout: "what's new, and what it changes for you" ----------
+   .newsbar   NEW badge + source + official date, above the h1
+   .tiles     3 key facts (context window, price, version, date...) as large figures */
+.newsbar { display: flex; align-items: center; gap: 16px; font: 700 21px 'JetBrains Mono', monospace;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.newsbar .new { background: var(--accent); color: var(--bg); padding: 6px 14px; border-radius: 6px; }
+body.t-classic .newsbar .new, body.t-sky .newsbar .new, body.t-paper .newsbar .new, body.t-salmon .newsbar .new,
+body.t-swiss .newsbar .new { color: #FFFFFF; }
+body.t-swiss .newsbar .new { border-radius: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 18px; }
+.tiles > div { background: var(--panel); color: var(--panel-ink); border: var(--border-w) solid var(--line);
+  border-radius: var(--radius); padding: 26px 26px 24px; }
+.tiles b { display: block; font-family: var(--display); font-size: 56px; font-weight: var(--title-weight);
+  color: var(--accent); line-height: 1.05; letter-spacing: -0.02em; }
+.tiles span { display: block; font-size: 23px; color: var(--panel-muted); margin-top: 10px; line-height: 1.3; }
+body.gif .newsbar { font-size: 16px; margin-bottom: 14px; }
+body.gif .tiles b { font-size: 40px; } body.gif .tiles span { font-size: 17px; }
+body.gif .tiles > div { padding: 18px 18px 16px; }
+/* Compact scale: the renderer adds .compact automatically when content would overflow. */
+body.compact { gap: 28px; padding-top: 56px; padding-bottom: 48px; }
+body.compact:not(.gif) h1 { font-size: 66px; } body.compact:not(.gif).t-terminal h1 { font-size: 56px; }
+body.compact:not(.gif) .sub { font-size: 28px; }
+body.compact:not(.gif) pre { font-size: 24px; padding: 16px 20px; }
+body.compact:not(.gif) table { font-size: 26px; }
+body.compact:not(.gif) th, body.compact:not(.gif) td { padding: 13px 15px; }
+body.compact:not(.gif) .takeaway { font-size: 28px; }
+body.compact:not(.gif) .bento h3 { font-size: 32px; } body.compact:not(.gif) .bento p { font-size: 24px; }
+body.compact:not(.gif) .timeline h3 { font-size: 34px; } body.compact:not(.gif) .timeline p { font-size: 25px; }
+body.compact:not(.gif) .timeline > div { padding-bottom: 30px; }
+body.compact:not(.gif) .panel { padding: 22px 26px; }
