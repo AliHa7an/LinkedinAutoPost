@@ -1,5 +1,5 @@
 {
- "api": "no token",
+ "api": "no permission (HTTP 403): needs r_member_postAnalytics",
  "posts": {
   "2025-08-16": {
    "export_url": "https://www.linkedin.com/posts/ali-ha7an_technology-ai-leadership-share-7362389278162583553-cTQq",
