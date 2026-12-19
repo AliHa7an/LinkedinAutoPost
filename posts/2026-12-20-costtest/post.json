@@ -1,9 +1,0 @@
-{"date": "2026-12-20", "category": "new-tools", "scope": "broad", "theme": "classic",
- "topic": "Bun 1.5: bun compile builds a native executable, and Bun.serve and bun build now default to production",
- "text": "Bun 1.5 shipped on Dec 18, 2026, and the change to check before upgrading is a default, not a feature.\n\nBun.serve() and bun build now default to production. The release notes also say async assertions in bun test now need an await.\n\nThe new headline feature is bun compile, which turns a TypeScript file into a native executable:\n\nbun compile ./server.ts\n./server\n\nBun reports that a compiled Express server starts 3.5x faster than on its JIT and uses 39% less memory. The --trim flag takes a hello world from 69.5 MB to 19.4 MB.\n\nWhere it bites: any test that calls expect(...).resolves without await, and any dev setup that relied on the old non-production defaults. I'd run the suite on a branch before bumping.\n\nWould you ship a compiled binary for a backend service, or stay on a runtime plus container image?",
- "hashtags": ["#Bun", "#JavaScript", "#TypeScript", "#WebDevelopment"],
- "news": {"what": "Bun 1.5 released with bun compile, built-in check/lint/fmt, and production defaults for Bun.serve and bun build", "date": "2026-12-18", "url": "https://bun.com/blog/bun-v1.5"},
- "status_verified_today": true,
- "image": {"file": "image.html", "visual_type": "stat-chart", "animated": false, "duration_ms": 0,
-           "alt": "News card: Bun 1.5 adds bun compile for native executables, with 3.5x faster startup and 39% less memory; signed Ali Hassan, alihexan.com"},
- "sources": ["https://bun.com/blog/bun-v1.5"]}

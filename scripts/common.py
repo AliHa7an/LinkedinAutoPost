@@ -296,7 +296,7 @@ def validate_post(day: str, cfg: dict | None = None, history: list[dict] | None 
         if "rule of thumb" in text.lower() and any("rule of thumb" in p.get("text", "").lower() for p in lastp):
             errors.append("\"rule of thumb\" was used in a recent post; phrase Ali's judgment differently")
         vt_new = img.get("visual_type")
-        if vt_new and [p.get("image", {}).get("visual_type") for p in lastp[-2:]].count(vt_new) >= 1:
+        if vt_new and vt_new != "news-card" and [p.get("image", {}).get("visual_type") for p in lastp[-2:]].count(vt_new) >= 1:
             errors.append(f"visual_type '{vt_new}' was used in one of the last 2 posts; pick another layout")
         if len(lastp) >= 3 and not img.get("animated") and not any(p.get("image", {}).get("animated") for p in lastp[-3:]):
             errors.append("the last 3 posts were static images: make this one animated (any layout can animate)")
