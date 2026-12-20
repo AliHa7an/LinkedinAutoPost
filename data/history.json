@@ -727,7 +727,9 @@
     "topic": "GitHub Apps workload federation: Actions workflows authenticate with OIDC instead of a stored app private key",
     "theme": "midnight",
     "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2026-12-20T19:56:11+00:00"
+    "status": "posted",
+    "posted_at": "2026-12-20T19:56:13+00:00",
+    "urn": "urn:li:share:7540505359157915648",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7540505359157915648/"
   }
 ]
