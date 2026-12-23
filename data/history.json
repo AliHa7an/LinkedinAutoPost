@@ -744,5 +744,16 @@
     "posted_at": "2026-12-21T19:27:04+00:00",
     "urn": "urn:li:share:7540860411609321473",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7540860411609321473/"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "2026-12-24",
+    "source": "2026-12-08",
+    "category": "security",
+    "topic": "Session cookie flags: HttpOnly, Secure, SameSite and the __Host- prefix",
+    "theme": "swiss",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-23T22:48:31+00:00"
   }
 ]
