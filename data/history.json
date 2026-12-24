@@ -757,5 +757,16 @@
     "posted_at": "2026-12-23T22:48:33+00:00",
     "urn": "urn:li:share:7541635892642459648",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7541635892642459648/"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "2026-12-25",
+    "source": "2026-12-11",
+    "category": "ai-agents",
+    "topic": "pass@k vs pass^k: an agent that succeeds 75% of the time per try passes three runs in a row only about 42% of the time (Anthropic engineering)",
+    "theme": "sky",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-24T22:44:24+00:00"
   }
 ]
