@@ -770,5 +770,16 @@
     "posted_at": "2026-12-24T22:44:27+00:00",
     "urn": "urn:li:share:7541997247945711616",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7541997247945711616/"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "2026-12-26",
+    "source": "2026-12-15",
+    "category": "architecture",
+    "topic": "Cache stampede: one hot key expires and every request hits the database; coalesce requests and use soft and hard TTLs (AWS Builders' Library)",
+    "theme": "blueprint",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-25T22:43:56+00:00"
   }
 ]
