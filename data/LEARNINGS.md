@@ -1,4 +1,4 @@
-# What works for this audience (auto-updated 2026-12-25, 33 posts with numbers)
+# What works for this audience (auto-updated 2026-12-26, 33 posts with numbers)
 
 Median: 114 impressions, 0.7% engagement. Lean towards what's above median; don't copy a topic, copy the pattern (hook style, angle, layout). Weak signals are hints, not rules.
 
