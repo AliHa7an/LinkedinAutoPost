@@ -783,5 +783,16 @@
     "posted_at": "2026-12-25T22:43:59+00:00",
     "urn": "urn:li:share:7542359516034662401",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7542359516034662401/"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "2026-12-28",
+    "source": "2026-12-18",
+    "category": "javascript",
+    "topic": "Set methods union, intersection and difference replace filter-and-has loops for comparing two lists of IDs",
+    "theme": "sky",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-27T21:21:44+00:00"
   }
 ]
