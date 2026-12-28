@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../design/brand.css"></head>
+<body class="t-classic-dark">
+  <header class="author"><div class="avatar">AH</div><div class="who"><b>Ali Hassan</b><span>Senior Full Stack &amp; AI Engineer</span></div><div class="tag">Nitro</div></header>
+  <div>
+    <div class="newsbar"><span class="new">New</span><span>vercel.com · Dec 24, 2026</span></div>
+    <h1>Nitro v3 is stable: <em>limits per route</em></h1>
+  </div>
+  <main>
+    <div class="tiles">
+      <div><b>v3</b><span>stable, full rewrite on Web APIs</span></div>
+      <div><b>3 knobs</b><span>memory, maxDuration, regions</span></div>
+      <div><b>CDN</b><span>simple proxy rules skip Functions</span></div>
+    </div>
+    <div class="panel good"><div class="label good">✓ nitro.config.ts</div><pre>vercel: { functionRules: {
+  '/api/reports/**': { maxDuration: 800, memory: 4096 },
+  '/api/orders/**': { regions: ['lhr1'] },
+} },
+routeRules: { '/catalog/**': { proxy: 'https://api.example.com/**' } }</pre></div>
+    <div class="takeaway">Caveat: proxy rules with custom upstream headers stay in the server.</div>
+  </main>
+  <footer><b>alihexan.com</b><span>Source: Vercel blog</span></footer>
+</body></html>
