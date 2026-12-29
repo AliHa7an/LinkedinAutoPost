@@ -796,5 +796,16 @@
     "posted_at": "2026-12-27T21:21:46+00:00",
     "urn": "urn:li:share:7543063604661768193",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7543063604661768193/"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "2026-12-29",
+    "source": "2026-12-29",
+    "category": "new-tools",
+    "topic": "Nitro v3 stable on Vercel: per-route function rules (memory, maxDuration, regions) and proxy routeRules compiled to CDN rewrites",
+    "theme": "classic-dark",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2026-12-29T11:00:48+00:00"
   }
 ]
