@@ -818,7 +818,9 @@
     "topic": "Vercel AI Gateway Auto Routing (public beta): pass vercel/auto and a decision model rates each request into a tier, then routes to the top-ranked model in it",
     "theme": "midnight",
     "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2026-12-31T11:00:12+00:00"
+    "status": "posted",
+    "posted_at": "2026-12-31T11:00:15+00:00",
+    "urn": "urn:li:share:7544356743636652033",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7544356743636652033/"
   }
 ]
