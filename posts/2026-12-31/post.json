@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-31",
+ "category": "ai-chatbots",
+ "scope": "broad",
+ "theme": "midnight",
+ "topic": "Vercel AI Gateway Auto Routing (public beta): pass vercel/auto and a decision model rates each request into a tier, then routes to the top-ranked model in it",
+ "text": "Every prompt doesn't need your most expensive model. Vercel AI Gateway can now pick per request.\n\nPass model: 'vercel/auto'. A decision model rates the prompt Light to Frontier and routes it, staying on one model while the cache is warm.\n\nWould you trust a router to choose your model in production?",
+ "hashtags": [
+  "#AI",
+  "#LLM",
+  "#Vercel"
+ ],
+ "news": {
+  "what": "Auto Routing public beta on Vercel AI Gateway",
+  "date": "2026-12-26",
+  "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+ },
+ "status_verified_today": true,
+ "image": {
+  "file": "image.html",
+  "visual_type": "news-card",
+  "animated": false,
+  "duration_ms": 0,
+  "alt": "News card: Vercel AI Gateway Auto Routing public beta, model vercel/auto, four tiers Light to Frontier, no routing surcharge, BYOK not supported. Signed Ali Hassan, alihexan.com"
+ },
+ "sources": [
+  "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+ ]
+}
