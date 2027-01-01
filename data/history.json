@@ -831,7 +831,9 @@
     "topic": "Supabase five-minute security checks: passkeys or CAPTCHA, leaked-password protection, MFA, RLS on every exposed table, after a rise in automated credential attacks",
     "theme": "classic",
     "scope": "broad",
-    "status": "publishing",
-    "posted_at": "2027-01-01T11:09:24+00:00"
+    "status": "posted",
+    "posted_at": "2027-01-01T11:09:27+00:00",
+    "urn": "urn:li:share:7544721445692530688",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7544721445692530688/"
   }
 ]
