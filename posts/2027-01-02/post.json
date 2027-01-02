@@ -1,0 +1,8 @@
+{"date":"2027-01-02","category":"ai-agents","scope":"broad","theme":"sky",
+"topic":"Hugging Face Agentic Resource Discovery 1.0 and Banyan: agents search an index of data descriptions, then call the publisher's live API",
+"text":"Your agent doesn't need a copy of the World Bank's data. It needs a description of where to fetch it.\n\nHugging Face's Banyan indexes 125,000+ variables as Markdown records with a query recipe. Agents search, then call the publisher live.\n\nWhat would you put in that record for your own internal data?",
+"hashtags":["#AI","#AIAgents","#MCP"],
+"news":{"what":"Hugging Face released Agentic Resource Discovery 1.0 and Banyan, a search service for open data built on it","date":"2026-12-31","url":"https://huggingface.co/blog/agentic-resource-discovery"},
+"status_verified_today":true,
+"image":{"file":"image.html","visual_type":"news-card","animated":true,"duration_ms":4000,"alt":"News card: Hugging Face ARD 1.0 and Banyan, search an index, then call the publisher API live. Signed Ali Hassan, alihexan.com"},
+"sources":["https://huggingface.co/blog/agentic-resource-discovery"]}
