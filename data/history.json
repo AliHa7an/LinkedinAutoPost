@@ -835,5 +835,16 @@
     "posted_at": "2027-01-01T11:09:27+00:00",
     "urn": "urn:li:share:7544721445692530688",
     "url": "https://www.linkedin.com/feed/update/urn:li:share:7544721445692530688/"
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "2027-01-02",
+    "source": "2027-01-02",
+    "category": "ai-agents",
+    "topic": "Hugging Face Agentic Resource Discovery 1.0 and Banyan: agents search an index of data descriptions, then call the publisher's live API",
+    "theme": "sky",
+    "scope": "broad",
+    "status": "publishing",
+    "posted_at": "2027-01-02T10:27:34+00:00"
   }
 ]
